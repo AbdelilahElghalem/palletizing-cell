@@ -18,8 +18,6 @@ The public page is one `index.html`. Everything is inside the file, so it also r
 
 Drag to look around, click a sensor to fly to it, click a program line to jump to it, and press space to pause.
 
-![Control room with live station map, program and joint values](images/control-room.jpg)
-
 ## The design
 
 | Cell | |
