@@ -1,0 +1,18 @@
+{
+  "name": "palletizing-cell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Palletizing cell with a 4-axis SCARA-type robot that stacks 18 boxes on a pallet, with a browser animation",
+  "author": "Abdel-ilah El ghalem",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tests/run.mjs",
+    "test:perturb": "node tests/run.mjs --perturb"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
