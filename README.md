@@ -35,6 +35,8 @@ Drag to look around, click a sensor to fly to it, click a program line to jump t
 | Weight on the lift | 177 kg, balanced by a 150 kg counterweight |
 | Motors | 1.5 kW column, 2.2 kW lift, 1.1 kW elbow, 0.4 kW wrist |
 
+![The five assemblies of the robot](images/assemblies.jpg)
+
 | Gripper | Job |
 |---|---|
 | Six suction cups, 60 mm, in two circuits | hold the box from above |
