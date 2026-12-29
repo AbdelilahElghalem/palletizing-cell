@@ -1,0 +1,9 @@
+{
+  "note": "Ansys Mechanical, hardest case: arm at the top, stretched out, with a wet pallet of 30 kg. Bending at the gripper in mm, stress in MPa.",
+  "limits": {"safety_factor": 2, "bending_mm": 1},
+  "strength": {
+    "column": {"material": "S355 steel", "limit_mpa": 355, "stress_mpa": 6.8, "bending_mm": 0.24},
+    "inner arm": {"material": "6082-T6 aluminium, near welds", "limit_mpa": 125, "stress_mpa": 7.0, "bending_mm": 0.29},
+    "outer arm": {"material": "6082-T6 aluminium, near welds", "limit_mpa": 125, "stress_mpa": 5.6, "bending_mm": 0.21}
+  }
+}
