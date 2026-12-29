@@ -1,0 +1,17 @@
+partdown 3
+part "Emergency stop station" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#f2b233"
+  bought
+  designation "Emergency stop station, two channels, with reset button"
+
+  sketch box_plan on xz { box_shape = rect(90 mm, 170 mm, corner: 10 mm) }
+  housing = extrude(box_plan, 60 mm)
+  sketch button_plan on housing.front { disc = circle(d: 44 mm, center: [0, 35 mm]) }
+  button = extrude(button_plan, 30 mm)
+  sketch reset_plan on housing.front { disc = circle(d: 24 mm, center: [0, -40 mm]) }
+  reset = extrude(reset_plan, 10 mm)
+  color button "#c8372d"
+  color reset "#2f6fb5"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Pinion, module 2, 24 teeth" {
+  material "C45 steel" (density: 7850 kg/m3)
+  color "#9aa1a8"
+  made by machine then heat_treat
+
+  sketch gear_plan on xy(-214 mm) { teeth = gear(24, module: 2 mm, backlash: 0.15 mm) }
+  teeth = extrude(gear_plan, 13 mm)
+  sketch shaft_plan on xy(-202 mm) { shaft = circle(d: 12 mm) }
+  shaft = extrude(shaft_plan, 24 mm)
+  sketch nut_plan on xy(-186.5 mm) { nut = circle(d: 24 mm) }
+  bearing_nut = extrude(nut_plan, 9 mm)
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

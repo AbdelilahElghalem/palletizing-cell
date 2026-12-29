@@ -1,0 +1,22 @@
+partdown 3
+part "Mesh guard panel" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#3f464d"
+  bought
+  designation "Welded mesh guard panel, vertical wires at 40 pitch, 20 x 20 frame"
+
+  param wide = 900 mm in 250..1500 mm "Width"
+  param tall = 2030 mm in 400..2100 mm "Height"
+  param gap = 14 mm in 0..40 mm "Clip length to the post"
+  let wires = floor((wide - 40 mm) / 40 mm)
+  let bars = max(2, floor(tall / 480 mm) + 1)
+  sketch frame_plan on xz(-10 mm) { edge_frame = rect(wide, tall, center: [0, tall / 2]) - rect(wide - 40 mm, tall - 40 mm, center: [0, tall / 2]) }
+  edge_frame = extrude(frame_plan, 20 mm)
+  // Narrow vertical slots, meant to be hard to climb or reach through
+  sketch wire_plan on xz(-2 mm) { wires_up = repeat(rect(4 mm, tall - 20 mm, center: [0, tall / 2]), at: row(from: [-(wires - 1) * 20 mm, 0], to: [(wires - 1) * 20 mm, 0], count: wires))
+    wires_across = repeat(rect(wide - 20 mm, 4 mm), at: row(from: [0, tall / (bars + 1)], to: [0, tall * bars / (bars + 1)], count: bars)) }
+  mesh = extrude(wire_plan, 4 mm)
+  sketch clip_plan on xz(-8 mm) { clips = repeat(rect(wide + 2 * gap, 50 mm), at: [[0, tall * 0.12], [0, tall * 0.88]]) - rect(wide - 20 mm, tall * 2) }
+  clips = extrude(clip_plan, 16 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

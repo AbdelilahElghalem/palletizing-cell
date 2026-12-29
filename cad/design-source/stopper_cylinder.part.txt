@@ -1,0 +1,29 @@
+partdown 3
+part "Box stopper cylinder" {
+  material "Steel and aluminium assembly" (density: 3600 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Guided stopper cylinder, 32 mm bore, 145 mm stroke, double acting, with two position switches and a check valve that holds it up"
+
+  // Cross plate hung between the conveyor's side profiles
+  sketch beam_plan on xy(490 mm) { beam = rect(340 mm, 70 mm, corner: 2 mm) - circle(d: 17 mm) - repeat(circle(d: 13 mm), at: [[-60 mm, 0], [60 mm, 0]]) }
+  beam = extrude(beam_plan, 12 mm)
+  color beam "#d9dde0"
+  sketch hanger_plan on xy(490 mm) { hangers = repeat(rect(10 mm, 70 mm), at: [[-165 mm, 0], [165 mm, 0]]) }
+  hangers = extrude(hanger_plan, 205 mm)
+  color hangers "#d9dde0"
+  // Square barrel, long enough for half the height of a box
+  sketch barrel_plan on xy(280 mm) { barrel = rect(50 mm, 50 mm, corner: 6 mm) - circle(d: 17 mm) }
+  barrel = extrude(barrel_plan, 211 mm)
+  sketch cap_plan on xy(270 mm) { cap = rect(54 mm, 54 mm, corner: 6 mm) }
+  end_cap = extrude(cap_plan, 11 mm)
+  color end_cap "#3a3f45"
+  sketch switch_plan on yz(24.5 mm) { switches = repeat(rect(9 mm, 24 mm, corner: 2 mm), at: [[0, 310 mm], [0, 460 mm]]) }
+  switches = extrude(switch_plan, 7 mm)
+  color switches "#d97757"
+  sketch port_plan on yz(-34 mm) { port = circle(d: 14 mm, center: [0, 476 mm]) }
+  air_port = extrude(port_plan, 10 mm)
+  color air_port "#3a7bbf"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

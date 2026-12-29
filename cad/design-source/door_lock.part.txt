@@ -1,0 +1,16 @@
+partdown 3
+part "Interlocked door lock" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#c8372d"
+  bought
+  designation "Safety switch with guard locking, coded, PL e, with escape release"
+
+  sketch body_plan on xy { housing = rect(170 mm, 46 mm, corner: 6 mm) }
+  body = extrude(body_plan, 230 mm)
+  sketch handle_plan on xz(22 mm) { grip = rect(30 mm, 150 mm, center: [-40 mm, 115 mm], corner: 12 mm) }
+  handle = extrude(handle_plan, 40 mm)
+  sketch lamp_plan on xz(22 mm) { lamps = repeat(circle(d: 24 mm), at: [[40 mm, 70 mm], [40 mm, 120 mm], [40 mm, 170 mm]]) }
+  buttons = extrude(lamp_plan, 14 mm)
+  color handle "#2b2d30"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

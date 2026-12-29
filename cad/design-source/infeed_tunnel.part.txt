@@ -1,0 +1,13 @@
+partdown 3
+part "Infeed tunnel" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#cfe2ec"
+  made by cnc_router then bend
+  or made by laser then bend, material "S235 steel" (density: 7850 kg/m3)
+
+  param length = 900 mm in 850..1200 mm "Tunnel length"
+  // why: keeps arms out of reach of the gripper at the opening in the fence
+  sketch section on xz { shell_shape = rect(584 mm, 600 mm, center: [0, 960 mm], corner: [0, 0, 20 mm, 20 mm]) - rect(572 mm, 594 mm, center: [0, 957 mm], corner: [0, 0, 16 mm, 16 mm]) }
+  hood = extrude(section, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

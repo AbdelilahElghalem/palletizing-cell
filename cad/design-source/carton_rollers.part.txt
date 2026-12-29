@@ -1,0 +1,17 @@
+partdown 3
+part "Carton rollers" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#9aa1a8"
+  bought
+  designation "Rollers dia 50 x 330, pitch 75, 24 V motor roller in each zone"
+
+  sketch roller_plan on yz(-166 mm) { rollers = repeat(circle(d: 50 mm), at: row(from: [-637.5 mm, 725 mm], to: [637.5 mm, 725 mm], count: 18)) }
+  rollers = extrude(roller_plan, 332 mm)
+  sketch axle_plan on yz(-169 mm) { axles = repeat(circle(d: 12 mm), at: row(from: [-637.5 mm, 725 mm], to: [637.5 mm, 725 mm], count: 18)) }
+  axles = extrude(axle_plan, 338 mm)
+  // Plastic bearing seats at both roller ends
+  sketch seat_plan on yz(-166.5 mm) { seats = repeat(circle(d: 44 mm), at: row(from: [-637.5 mm, 725 mm], to: [637.5 mm, 725 mm], count: 18)) }
+  bearing_seats = extrude(seat_plan, 333 mm)
+  color bearing_seats "#2b2d30"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Lift rail, size 35" {
+  material "Bearing steel" (density: 7850 kg/m3)
+  color "#b4bac0"
+  bought
+  designation "Profile rail size 35, class H, length 2045"
+
+  param length = 2045 mm in 1900..2200 mm "Length"
+  sketch section on xy { profile = polygon([[-17 mm, 0], [17 mm, 0], [17 mm, -11 mm], [12 mm, -16 mm], [17 mm, -21 mm], [17 mm, -29 mm], [-17 mm, -29 mm], [-17 mm, -21 mm], [-12 mm, -16 mm], [-17 mm, -11 mm]]) }
+  bar = extrude(section, length)
+  screws = hole(bar.front, at: row(from: [0, 65 mm], to: [0, length - 65 mm], count: 24), d: 9 mm, counterbore_d: 14 mm, counterbore_depth: 12 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

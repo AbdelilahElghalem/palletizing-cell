@@ -1,0 +1,27 @@
+partdown 3
+part "Carton conveyor frame" {
+  material "6060-T66 aluminium" (density: 2700 kg/m3)
+  color "#d9dde0"
+  made by saw then drill
+  or made by laser then bend, material "S235 steel" (density: 7850 kg/m3)
+
+  param length = 1400 mm in 1000..2000 mm "Module length"
+  param gauge = 400 mm in 380..700 mm "Overall width"
+  param leg_in = 250 mm in 150..400 mm "Legs in from each end"
+  let side = gauge / 2 - 15 mm
+  // Side profiles
+  sketch side_plan on xz { sides = repeat(rect(30 mm, 110 mm, center: [0, 715 mm], corner: 3 mm) - repeat(rect(5 mm, 8 mm), at: [[-13 mm, 685 mm], [-13 mm, 745 mm], [13 mm, 685 mm]]), at: [[-side, 0], [side, 0]]) }
+  sides = extrude(side_plan, length, both: true)
+  sketch tie_plan on xy(662 mm) { ties = repeat(rect(2 * side, 40 mm), at: [[0, -length / 2 + leg_in], [0, length / 2 - leg_in]]) }
+  ties = extrude(tie_plan, 34 mm)
+  // Legs with braces and adjustable feet
+  sketch leg_plan on xy(30 mm) { legs = repeat(rect(45 mm, 45 mm, corner: 3 mm) - repeat(rect(8 mm, 5 mm), at: [[0, -20.5 mm], [0, 20.5 mm]]) - repeat(rect(5 mm, 8 mm), at: [[-20.5 mm, 0], [20.5 mm, 0]]), at: [[-side + 22 mm, -length / 2 + leg_in], [side - 22 mm, -length / 2 + leg_in], [-side + 22 mm, length / 2 - leg_in], [side - 22 mm, length / 2 - leg_in]]) }
+  legs = extrude(leg_plan, 650 mm)
+  sketch brace_plan on xy(180 mm) { braces = repeat(rect(2 * side - 44 mm, 40 mm), at: [[0, -length / 2 + leg_in], [0, length / 2 - leg_in]]) }
+  braces = extrude(brace_plan, 40 mm)
+  sketch foot_plan on xy { feet = repeat(circle(d: 70 mm), at: [[-side + 22 mm, -length / 2 + leg_in], [side - 22 mm, -length / 2 + leg_in], [-side + 22 mm, length / 2 - leg_in], [side - 22 mm, length / 2 - leg_in]]) }
+  feet = extrude(foot_plan, 12 mm)
+  sketch spindle_plan on xy(10 mm) { spindles = repeat(circle(d: 20 mm), at: [[-side + 22 mm, -length / 2 + leg_in], [side - 22 mm, -length / 2 + leg_in], [-side + 22 mm, length / 2 - leg_in], [side - 22 mm, length / 2 - leg_in]]) }
+  spindles = extrude(spindle_plan, 24 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

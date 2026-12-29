@@ -1,0 +1,35 @@
+partdown 3
+part "Inner arm" {
+  material "6082-T6 aluminium" (density: 2700 kg/m3)
+  color "#f2b233"
+  made by saw then weld then machine then coat
+  or made by laser then bend then weld then coat
+
+  param reach = 800 mm in 700..900 mm "Column axis to elbow"
+  param skin = 6 mm in 5..14 mm "Plate thickness"
+  let plan_shape = formula(inset, is: offset(slot(from: [0, -200 mm], to: [0, -reach], width: 380 mm, end_width: 300 mm) & rect(500 mm, 1000 mm, center: [0, -762 mm]), -inset))
+  // Closed welded box, tapering to the elbow
+  sketch wall_plan on xy(-100 mm) { band = plan_shape(0) - plan_shape(skin) }
+  walls = extrude(wall_plan, 200 mm)
+  sketch low_plan on xy(-100 mm) { sheet = plan_shape(1 mm) }
+  lower_plate = extrude(low_plan, skin)
+  sketch high_plan on xy(100 mm - skin) { sheet = plan_shape(1 mm) }
+  upper_plate = extrude(high_plan, skin)
+  // Bolts to the carriage
+  sketch root_plan on xz(240 mm) { plate = rect(350 mm, 390 mm, center: [0, 0], corner: 16 mm) - rect(200 mm, 100 mm, corner: 12 mm) }
+  root_plate = extrude(root_plan, 24 mm)
+  // Carry the bending moment into the root plate
+  sketch gusset_plan on yz { up = polygon([[-262 mm, 95 mm], [-262 mm, 185 mm], [-280 mm, 185 mm], [-520 mm, 112 mm], [-520 mm, 95 mm]])
+    low = polygon([[-262 mm, -95 mm], [-262 mm, -185 mm], [-280 mm, -185 mm], [-440 mm, -112 mm], [-440 mm, -95 mm]]) }
+  gussets = extrude(gusset_plan, 8 mm, both: true)
+  more_gussets = repeat(gussets, count: 2, by: [90 mm, 0, 0])
+  far_gussets = repeat(gussets, count: 2, by: [-90 mm, 0, 0])
+  // Seat for the elbow gearbox
+  sketch boss_plan on xy(-100 mm) { disc = circle(d: 200 mm, center: [0, -reach]) }
+  boss = extrude(boss_plan, 200 mm)
+  gear_bore = hole(upper_plate.top, at: [0, -reach], d: 162 mm)
+  root_screws = hole(root_plate.front, at: [[-150 mm, 165 mm], [-50 mm, 165 mm], [50 mm, 165 mm], [150 mm, 165 mm], [-150 mm, -165 mm], [-50 mm, -165 mm], [50 mm, -165 mm], [150 mm, -165 mm]], d: 17.5 mm)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive_seat = place(origin: [0, -reach, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame elbow = place(origin: [0, -reach, -130 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

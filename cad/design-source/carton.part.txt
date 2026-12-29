@@ -1,0 +1,18 @@
+partdown 3
+part "Box, 12 bottles of 1 L" {
+  material "Corrugated board" (density: 150 kg/m3)
+  color "#c79a63"
+  bought
+  designation "Oil box 330 x 250 x 285, filled"
+
+  // why: 12 kg is the normal weight; everything that lifts it is designed for 15 kg
+  mass 12 kg
+  param across = 250 mm in 240..300 mm "Width"
+  param along = 330 mm in 300..400 mm "Length"
+  param tall = 285 mm in 250..330 mm "Height"
+  sketch plan on xy { box_shape = rect(across, along, corner: 3 mm) }
+  box = extrude(plan, tall, down: true)
+  sketch seam_plan on box.top { seam = rect(2 mm, along) }
+  seam = cut(seam_plan, depth: 1 mm)
+  frame lid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

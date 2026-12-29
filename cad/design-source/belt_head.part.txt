@@ -1,0 +1,28 @@
+partdown 3
+part "Belt head" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#cdd2d6"
+  made by laser then bend then weld then coat
+  or made by saw then weld then coat
+
+  // Two bearing plates and a cover over the upper pulley
+  let shape = formula(grow, is: (rect(236 mm + 2 * grow, 105 mm, center: [-95 mm, 2197.5 mm]) + circle(d: 236 mm + 2 * grow, center: [-95 mm, 2250 mm])) & rect(400 mm, 400 mm, center: [-95 mm, 2345 mm]))
+  sketch right_plan on yz(100 mm) { side = shape(0) - circle(d: 70 mm, center: [-95 mm, 2250 mm]) }
+  right_plate = extrude(right_plan, 15 mm)
+  sketch left_plan on yz(-115 mm) { side = shape(0) - circle(d: 70 mm, center: [-95 mm, 2250 mm]) }
+  left_plate = extrude(left_plan, 15 mm)
+  sketch cover_plan on yz(-115 mm) { skin_shape = (shape(0) - rect(230 mm, 120 mm, center: [-95 mm, 2190 mm]) - circle(d: 230 mm, center: [-95 mm, 2250 mm])) }
+  cover = extrude(cover_plan, 230 mm)
+  // Top stops for the carriage
+  sketch stop_plan on xy(2145 mm) { bar = rect(330 mm, 48 mm, center: [0, -234 mm], corner: 6 mm) }
+  stop_bar = extrude(stop_plan, 25 mm)
+  // Bearings
+  sketch bearing_plan on yz(112 mm) { ring_shape = circle(d: 110 mm, center: [-95 mm, 2250 mm]) - circle(d: 42 mm, center: [-95 mm, 2250 mm]) }
+  bearing_right = extrude(bearing_plan, 12 mm)
+  sketch bearing_left_plan on yz(-124 mm) { ring_shape = circle(d: 110 mm, center: [-95 mm, 2250 mm]) - circle(d: 42 mm, center: [-95 mm, 2250 mm]) }
+  bearing_left = extrude(bearing_left_plan, 12 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive_seat = place(origin: [124 mm, -95 mm, 2250 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame stop_left = place(origin: [-130 mm, -234 mm, 2145 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame stop_right = place(origin: [130 mm, -234 mm, 2145 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

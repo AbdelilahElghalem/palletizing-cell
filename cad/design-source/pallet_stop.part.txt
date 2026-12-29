@@ -1,0 +1,15 @@
+partdown 3
+part "Pallet end stop" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#f2b233"
+  made by laser then bend then weld then coat
+  or made by saw then weld then coat
+
+  sketch wall_plan on xy { feet = repeat(rect(120 mm, 110 mm, corner: 10 mm), at: [[-300 mm, 0], [300 mm, 0]]) }
+  feet = extrude(wall_plan, 12 mm)
+  sketch post_plan on xy(10 mm) { posts = repeat(rect(60 mm, 60 mm), at: [[-300 mm, 0], [300 mm, 0]]) }
+  posts = extrude(post_plan, 270 mm)
+  sketch bar_plan on xz { bar = rect(800 mm, 60 mm, center: [0, 250 mm], corner: 6 mm) }
+  bar = extrude(bar_plan, 64 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

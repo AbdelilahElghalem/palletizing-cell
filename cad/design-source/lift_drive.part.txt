@@ -1,0 +1,61 @@
+partdown 3
+part "Lift drive" {
+  material "Steel and aluminium assembly" (density: 5900 kg/m3)
+  color "#8f979e"
+  bought
+  designation "Servo motor 2.2 kW with holding brake, 6 N m or more, and planetary gearbox 40:1, 270 N m, hollow output"
+
+  // Hollow output, clamped on the pulley shaft
+  sketch flange_plan on xy(0 mm) { area = circle(d: 150 mm) - circle(d: 41 mm) }
+  flange = extrude(flange_plan, 14 mm)
+  color flange "#8f979e"
+  sketch flange_bolts_plan on xy(13 mm) { area = repeat(ngon(6, across: 11 mm), at: ring(center: [0, 0], d: 138 mm, count: 8)) }
+  flange_bolts = extrude(flange_bolts_plan, 7 mm)
+  color flange_bolts "#b4bac0"
+  sketch gear_stage_2_plan on xy(13 mm) { area = circle(d: 126 mm) - circle(d: 41 mm) }
+  gear_stage_2 = extrude(gear_stage_2_plan, 57 mm)
+  color gear_stage_2 "#b4bac0"
+  sketch gear_ring_plan on xy(28 mm) { area = circle(d: 136 mm) - circle(d: 41 mm) }
+  gear_ring = extrude(gear_ring_plan, 30 mm)
+  color gear_ring "#8f979e"
+  sketch gear_stage_1_plan on xy(69 mm) { area = circle(d: 118 mm) - circle(d: 41 mm) }
+  gear_stage_1 = extrude(gear_stage_1_plan, 24 mm)
+  color gear_stage_1 "#8f979e"
+  sketch gear_end_plan on xy(92 mm) { area = circle(d: 118 mm) }
+  gear_end = extrude(gear_end_plan, 34 mm)
+  color gear_end "#8f979e"
+  sketch adapter_plate_plan on xy(125 mm) { area = rect(120 mm, 120 mm, center: [0 mm, 0 mm], corner: 8 mm) }
+  adapter_plate = extrude(adapter_plate_plan, 13 mm)
+  color adapter_plate "#8f979e"
+  // Servo motor: flange with four screws, ribbed body, brake and encoder housing
+  sketch motor_flange_plan on xy(138 mm) { area = rect(126 mm, 126 mm, center: [0 mm, 0 mm], corner: 8 mm) }
+  motor_flange = extrude(motor_flange_plan, 13 mm)
+  color motor_flange "#3a3f45"
+  sketch motor_screws_plan on xy(150 mm) { area = repeat(ngon(6, across: 12.6 mm), at: [[-51.66 mm, -51.66 mm], [51.66 mm, -51.66 mm], [51.66 mm, 51.66 mm], [-51.66 mm, 51.66 mm]]) }
+  motor_screws = extrude(motor_screws_plan, 7.93 mm)
+  color motor_screws "#b4bac0"
+  sketch motor_core_plan on xy(150 mm) { area = rect(106 mm, 106 mm, center: [0 mm, 0 mm], corner: 16 mm) + circle(d: 120 mm) }
+  motor_core = extrude(motor_core_plan, 122 mm)
+  color motor_core "#3a3f45"
+  sketch motor_rib_plan on xy(159 mm) { area = rect(116 mm, 116 mm, center: [0 mm, 0 mm], corner: 16 mm) + circle(d: 125 mm) }
+  motor_rib = extrude(motor_rib_plan, 5 mm)
+  color motor_rib "#3a3f45"
+  motor_ribs = repeat(motor_rib, count: 12, by: [0 mm, 0 mm, 9 mm])
+  color motor_ribs "#3a3f45"
+  sketch brake_housing_plan on xy(271 mm) { area = rect(118 mm, 118 mm, center: [0 mm, 0 mm], corner: 12 mm) }
+  brake_housing = extrude(brake_housing_plan, 38 mm)
+  color brake_housing "#50575e"
+  sketch encoder_cap_plan on xy(308 mm) { area = circle(d: 90.72 mm) }
+  encoder_cap = extrude(encoder_cap_plan, 13 mm)
+  color encoder_cap "#24272a"
+  sketch plug_base_plan on xz(-69 mm) { area = repeat(rect(26 mm, 30 mm, center: [0 mm, 0 mm], corner: 4 mm), at: [[-19 mm, 290 mm], [19 mm, 290 mm]]) }
+  plug_base = extrude(plug_base_plan, 11 mm)
+  color plug_base "#24272a"
+  sketch plugs_plan on xy(256 mm) { area = repeat(circle(d: 24 mm), at: [[-19 mm, 72 mm], [19 mm, 72 mm]]) }
+  plugs = extrude(plugs_plan, 44 mm)
+  color plugs "#b4bac0"
+  sketch plug_glands_plan on xy(242 mm) { area = repeat(circle(d: 17 mm), at: [[-19 mm, 72 mm], [19 mm, 72 mm]]) }
+  plug_glands = extrude(plug_glands_plan, 15 mm)
+  color plug_glands "#24272a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

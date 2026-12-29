@@ -1,0 +1,19 @@
+partdown 3
+part "Steel-cord lift belt" {
+  material "Polyurethane with steel cord" (density: 1600 kg/m3)
+  color "#2b2d30"
+  bought
+  designation "Toothed belt T20, polyurethane with steel cords, 45 wide, endless"
+
+  // why: two separate belts, so that one alone can still hold the carriage
+  sketch loop on yz(-22.5 mm) {
+    outer = slot(from: [-95 mm, 200 mm], to: [-95 mm, 2250 mm], width: 194 mm)
+    inner = slot(from: [-95 mm, 200 mm], to: [-95 mm, 2250 mm], width: 186.4 mm)
+    outline = outer - inner
+  }
+  band = extrude(loop, 45 mm)
+  // Teeth on the straight runs; they mesh with the toothed pulleys
+  sketch teeth_plan on yz(-22.5 mm) { teeth = repeat(rect(5.4 mm, 8 mm), at: row(from: [-185.6 mm, 325 mm], to: [-185.6 mm, 2125 mm], count: 91)) + repeat(rect(5.4 mm, 8 mm), at: row(from: [-4.4 mm, 325 mm], to: [-4.4 mm, 2125 mm], count: 91)) }
+  teeth = extrude(teeth_plan, 45 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+partdown 3
+part "Side guide with funnel" {
+  material "304 stainless"
+  color "#c4c9cd"
+  made by laser then bend then weld
+  or made by saw then weld
+
+  param length = 1300 mm in 800..1900 mm "Straight length"
+  param mouth = 60 mm in 30..70 mm "Funnel opening on this side"
+  param flare = 250 mm in 150..350 mm "Funnel length"
+  let h = length / 2
+  // Slippery strip that the box rubs along, so it arrives centred
+  sketch strip_plan on xy(774 mm) { strip = polygon([[0, h], [4.1 mm, h], [4.1 mm, -h], [mouth + 4.1 mm, -h - flare], [mouth, -h - flare], [0, -h]]) }
+  strip = extrude(strip_plan, 36 mm)
+  color strip "#3f8f5f"
+  // Rail behind the strip, opening like a V where the boxes come in
+  sketch bar_plan on xy(776 mm) { bar = polygon([[4 mm, h], [14 mm, h], [14 mm, -h], [mouth + 14 mm, -h - flare], [mouth + 4 mm, -h - flare], [4 mm, -h]]) }
+  bar = extrude(bar_plan, 32 mm)
+  // Sets the gap to the box size, on top of the conveyor's side profile
+  sketch rod_plan on yz(10 mm) { rods = repeat(circle(d: 16 mm), at: [[-h + 250 mm, 792 mm], [h - 250 mm, 792 mm]]) }
+  rods = extrude(rod_plan, 36 mm)
+  sketch box_plan on xy(770 mm) { boxes = repeat(rect(30 mm, 90 mm, center: [55 mm, 0], corner: 5 mm), at: [[0, -h + 250 mm], [0, h - 250 mm]]) }
+  actuators = extrude(box_plan, 46 mm)
+  color actuators "#50575e"
+  sketch drive_plan on xy(815 mm) { drives = repeat(circle(d: 28 mm), at: [[55 mm, -h + 250 mm], [55 mm, h - 250 mm]]) }
+  drives = extrude(drive_plan, 43 mm)
+  color drives "#24272a"
+  // Carries the open end of the funnel
+  sketch post_plan on xy(770 mm) { post = rect(26 mm, 30 mm, center: [47 mm, -h - 0.6 * flare]) }
+  funnel_post = extrude(post_plan, 8 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

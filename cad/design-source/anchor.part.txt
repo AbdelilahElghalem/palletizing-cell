@@ -1,0 +1,17 @@
+partdown 3
+part "Floor anchor M24" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#9aa1a8"
+  bought
+  designation "Bonded anchor M24 x 300, grade 8.8, zinc plated"
+
+  // Washer, nut and stud above the plate; the part in concrete is left out
+  // rough: embedment depends on the real floor slab
+  sketch washer_plan on xy { washer = circle(d: 44 mm) }
+  washer = extrude(washer_plan, 4 mm)
+  sketch nut_plan on washer.top { nut = ngon(6, across: 36 mm) }
+  nut = extrude(nut_plan, 19 mm)
+  sketch stud_plan on nut.top { stud = circle(d: 24 mm) }
+  stud = extrude(stud_plan, 14 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

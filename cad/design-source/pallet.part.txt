@@ -1,0 +1,20 @@
+partdown 3
+part "Euro pallet 800 x 1200" {
+  material "Spruce" (density: 470 kg/m3)
+  color "#c9a878"
+  bought
+  designation "Euro pallet EPAL 1, 800 x 1200 x 144"
+
+  // why: dry weight from the data sheet; the clamps are designed for a wet one of 30 kg
+  mass 25 kg
+  sketch skid_plan on xy { skids = rect(100 mm, 1200 mm, center: [-350 mm, 0]) + rect(145 mm, 1200 mm) + rect(100 mm, 1200 mm, center: [350 mm, 0]) }
+  skids = extrude(skid_plan, 22 mm)
+  sketch block_plan on xy(21 mm) { blocks = repeat(rect(100 mm, 145 mm), at: [[-350 mm, -527.5 mm], [-350 mm, 0], [-350 mm, 527.5 mm], [350 mm, -527.5 mm], [350 mm, 0], [350 mm, 527.5 mm]]) + repeat(rect(145 mm, 145 mm), at: [[0, -527.5 mm], [0, 0], [0, 527.5 mm]]) }
+  blocks = extrude(block_plan, 80 mm)
+  sketch cross_plan on xy(100 mm) { boards = repeat(rect(800 mm, 145 mm), at: [[0, -527.5 mm], [0, 0], [0, 527.5 mm]]) }
+  cross_boards = extrude(cross_plan, 23 mm)
+  sketch deck_plan on xy(122 mm) { boards = repeat(rect(145 mm, 1200 mm), at: [[-327.5 mm, 0], [0, 0], [327.5 mm, 0]]) + repeat(rect(100 mm, 1200 mm), at: [[-163.75 mm, 0], [163.75 mm, 0]]) }
+  deck = extrude(deck_plan, 22 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_top = place(origin: [0, 0, 144 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

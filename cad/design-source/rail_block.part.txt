@@ -1,0 +1,20 @@
+partdown 3
+part "Rail carriage" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#b4bac0"
+  bought
+  designation "Profile rail carriage size 35, sealed, long-term lubricated"
+
+  sketch body_plan on xy(-46 mm) { area = rect(70 mm, 48 mm, center: [0 mm, -31 mm], corner: 3 mm) - rect(36 mm, 34 mm, center: [0 mm, -13 mm]) }
+  body = extrude(body_plan, 92 mm)
+  sketch caps_plan on xy(-55 mm) { area = rect(66 mm, 44 mm, center: [0 mm, -31 mm], corner: 3 mm) - rect(36 mm, 34 mm, center: [0 mm, -13 mm]) }
+  caps = extrude(caps_plan, 110 mm)
+  color caps "#3f8f5b"
+  sketch end_seals_plan on xy(-57 mm) { area = rect(60 mm, 40 mm, center: [0 mm, -31 mm], corner: 3 mm) - rect(36 mm, 34 mm, center: [0 mm, -13 mm]) }
+  end_seals = extrude(end_seals_plan, 114 mm)
+  color end_seals "#24272a"
+  sketch grease_nipple_plan on xy(56 mm) { area = circle(d: 8 mm, center: [0 mm, -44 mm]) }
+  grease_nipple = extrude(grease_nipple_plan, 10 mm)
+  color grease_nipple "#b4bac0"
+  frame rail_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

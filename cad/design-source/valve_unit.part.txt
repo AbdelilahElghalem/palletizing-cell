@@ -1,0 +1,48 @@
+partdown 3
+part "Gripper valve unit" {
+  material "Aluminium and plastic assembly" (density: 1250 kg/m3)
+  color "#3a3f45"
+  bought
+  designation "Valve terminal with six valves, two vacuum generators, check valves and vacuum switches, one for each circuit"
+
+  // Valves sit on the gripper, so only one air hose and one cable run down the arm
+  // Mounting plate between the two webs
+  sketch mounting_plate_plan on xy(-110 mm) { area = rect(168 mm, 300 mm, center: [0 mm, 0 mm], corner: 4 mm) - rect(60 mm, 40 mm, center: [0 mm, -115 mm], corner: 6 mm) - rect(60 mm, 30 mm, center: [0 mm, 125 mm], corner: 6 mm) }
+  mounting_plate = extrude(mounting_plate_plan, 4.5 mm)
+  color mounting_plate "#b4bac0"
+  sketch manifold_plan on xy(-106 mm) { area = rect(150 mm, 78 mm, center: [0 mm, 62 mm], corner: 3 mm) }
+  manifold = extrude(manifold_plan, 16 mm)
+  color manifold "#b4bac0"
+  sketch valve_plan on xy(-91 mm) { area = rect(17 mm, 72 mm, center: [-52 mm, 62 mm], corner: 2 mm) }
+  valve = extrude(valve_plan, 29 mm)
+  color valve "#3a3f45"
+  valves = repeat(valve, count: 6, by: [19 mm, 0 mm, 0 mm])
+  color valves "#3a3f45"
+  sketch valve_led_plan on xy(-63 mm) { area = rect(13 mm, 12 mm, center: [-52 mm, 82 mm], corner: 1 mm) }
+  valve_led = extrude(valve_led_plan, 2.5 mm)
+  color valve_led "#5aa9e6"
+  valve_leds = repeat(valve_led, count: 6, by: [19 mm, 0 mm, 0 mm])
+  color valve_leds "#5aa9e6"
+  sketch bus_module_plan on xy(-91 mm) { area = rect(18 mm, 74 mm, center: [-73 mm, 62 mm], corner: 2 mm) }
+  bus_module = extrude(bus_module_plan, 35 mm)
+  color bus_module "#24272a"
+  sketch bus_plug_plan on xy(-57 mm) { area = circle(d: 14 mm, center: [-73 mm, 45 mm]) }
+  bus_plug = extrude(bus_plug_plan, 13 mm)
+  color bus_plug "#b4bac0"
+  sketch fittings_plan on xz(-24 mm) { area = repeat(circle(d: 9 mm), at: [[-52 mm, -98 mm], [-33 mm, -98 mm], [-14 mm, -98 mm], [5 mm, -98 mm], [24 mm, -98 mm], [43 mm, -98 mm]]) }
+  fittings = extrude(fittings_plan, 11 mm)
+  color fittings "#5aa9e6"
+  sketch generators_plan on yz(-74 mm) { area = repeat(rect(30 mm, 34 mm, center: [0 mm, 0 mm], corner: 3 mm), at: [[-45 mm, -88.5 mm], [-83 mm, -88.5 mm]]) }
+  generators = extrude(generators_plan, 110 mm)
+  color generators "#50575e"
+  sketch silencers_plan on yz(35 mm) { area = repeat(circle(d: 20 mm), at: [[-45 mm, -88 mm], [-83 mm, -88 mm]]) }
+  silencers = extrude(silencers_plan, 39 mm)
+  color silencers "#e8e4da"
+  sketch vacuum_switches_plan on xy(-72 mm) { area = repeat(rect(34 mm, 22 mm, center: [0 mm, 0 mm], corner: 2 mm), at: [[-35 mm, -45 mm], [-35 mm, -83 mm]]) }
+  vacuum_switches = extrude(vacuum_switches_plan, 14 mm)
+  color vacuum_switches "#5aa9e6"
+  sketch vacuum_ports_plan on xy(-72 mm) { area = repeat(circle(d: 12 mm), at: [[12 mm, -45 mm], [12 mm, -83 mm]]) }
+  vacuum_ports = extrude(vacuum_ports_plan, 15 mm)
+  color vacuum_ports "#b4bac0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

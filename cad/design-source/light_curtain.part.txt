@@ -1,0 +1,16 @@
+partdown 3
+part "Safety light curtain" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#f2b233"
+  bought
+  designation "Safety light curtain type 4, PL e, 1800 high, with muting"
+
+  sketch foot_plan on xy { sheet = rect(120 mm, 120 mm, corner: 10 mm) }
+  foot_plate = extrude(foot_plan, 10 mm)
+  sketch post_plan on xy(9 mm) { tube_shape = rect(56 mm, 56 mm, corner: 6 mm) }
+  post = extrude(post_plan, 1990 mm)
+  sketch lens_plan on yz(27 mm) { window = rect(26 mm, 1800 mm, center: [0, 1060 mm], corner: 4 mm) }
+  lens = extrude(lens_plan, 3 mm)
+  color lens "#8c1d18"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

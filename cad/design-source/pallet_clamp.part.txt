@@ -1,0 +1,24 @@
+partdown 3
+part "Swing-down pallet clamp" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#c8372d"
+  made by laser then machine then weld then coat
+  or made by machine
+
+  param thick = 16 mm in 12..26 mm "Arm thickness"
+  // why: the jaw passes 20 mm below the deck board, so the pallet settles onto it and the arm cannot swing out until the pallet is set down
+  param jaw_drop = 136 mm in 130..145 mm "Jaw depth below the shaft"
+  // One shaft joins both arms of a side, so they swing together
+  sketch shaft_section on xz { disc = circle(d: 25 mm) - circle(d: 15 mm) }
+  shaft = extrude(shaft_section, 486 mm, both: true)
+  // why: the shaft sits inward of the pallet's edge, so the pallet's weight pulls the arm closed
+  let arm_side = formula(is: circle(r: 20 mm) - circle(d: 24 mm) + (stroke([[0, 0], [85 mm, -30 mm], [85 mm, -jaw_drop - 7 mm]], width: 36 mm) - circle(d: 24 mm)))
+  sketch front_arm_side on xz(212 mm) { outline = arm_side() }
+  front_arm = extrude(front_arm_side, thick, both: true)
+  sketch back_arm_side on xz(-212 mm) { outline = arm_side() }
+  back_arm = extrude(back_arm_side, thick, both: true)
+  // Wide jaws reach 55 mm under the pallet's outer deck board, between its blocks
+  sketch jaw_plan on xy(-jaw_drop) { jaws = repeat(rect(103 mm, 60 mm, center: [51.5 mm, 0], corner: 5 mm), at: [[0, -212 mm], [0, 212 mm]]) }
+  jaws = extrude(jaw_plan, 14 mm, down: true)
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

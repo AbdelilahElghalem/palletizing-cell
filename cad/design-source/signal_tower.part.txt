@@ -1,0 +1,20 @@
+partdown 3
+part "Signal tower" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#d9dde0"
+  bought
+  designation "LED signal tower, red, amber, green, with sounder"
+
+  sketch stem_plan on xy { stem = circle(d: 30 mm) }
+  stem = extrude(stem_plan, 160 mm)
+  sketch red_plan on xy(240 mm) { disc = circle(d: 62 mm) }
+  red_lamp = extrude(red_plan, 42 mm)
+  sketch amber_plan on xy(199 mm) { disc = circle(d: 62 mm) }
+  amber_lamp = extrude(amber_plan, 42 mm)
+  sketch green_plan on xy(158 mm) { disc = circle(d: 62 mm) }
+  green_lamp = extrude(green_plan, 42 mm)
+  color red_lamp.sides "#d63a2f"
+  color amber_lamp.sides "#f2b233"
+  color green_lamp.sides "#3f9f5b"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

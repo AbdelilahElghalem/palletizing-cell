@@ -1,0 +1,20 @@
+partdown 3
+part "Box sensor" {
+  material "304 stainless" (density: 7900 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Ultrasonic distance sensor M18, 30 to 300 mm"
+
+  // Sees whether a box or a pallet is under the cups
+  sketch body_plan on xy(-285 mm) { area = circle(d: 18 mm) }
+  body = extrude(body_plan, 57 mm)
+  sketch face_plan on xy(-286 mm) { area = circle(d: 15 mm) }
+  face = extrude(face_plan, 2 mm)
+  color face "#d97757"
+  sketch nuts_plan on xy(-241 mm) { area = ngon(6, across: 24 mm) }
+  nuts = extrude(nuts_plan, 4 mm)
+  sketch plug_plan on xy(-229 mm) { area = circle(d: 14 mm) }
+  plug = extrude(plug_plan, 17 mm)
+  color plug "#24272a"
+  frame seat = place(origin: [0, 130 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

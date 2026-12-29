@@ -1,0 +1,17 @@
+partdown 3
+part "Pick-position stop" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#f2b233"
+  made by laser then bend then weld then coat
+  or made by saw then weld then coat
+
+  sketch plate_plan on xz { plate = rect(300 mm, 180 mm, center: [0, 760 mm], corner: 12 mm) }
+  plate = extrude(plate_plan, 10 mm, down: true)
+  sketch bar_plan on xz { bar = rect(398 mm, 50 mm, center: [0, 690 mm]) }
+  bar = extrude(bar_plan, 24 mm, down: true)
+  // Rubber bumper that the boxes stop against
+  sketch pad_plan on xz { pad = rect(240 mm, 90 mm, center: [0, 795 mm], corner: 8 mm) }
+  pad = extrude(pad_plan, 0.8 mm)
+  color pad "#2b2d30"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

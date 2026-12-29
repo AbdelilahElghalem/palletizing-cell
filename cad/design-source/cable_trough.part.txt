@@ -1,0 +1,18 @@
+partdown 3
+part "Rotary cable trough" {
+  material "S235 steel" (density: 7850 kg/m3)
+  color "#cdd2d6"
+  made by laser then bend then weld then coat
+  or made by spin then weld then coat
+
+  // Guides the cable chain round the pedestal as the column turns, up to 170 degrees each way
+  sketch floor_plan on xy(200 mm) { ring_shape = circle(d: 1090 mm) - circle(d: 870 mm) }
+  tray = extrude(floor_plan, 3 mm)
+  sketch wall_plan on xy(201 mm) { walls = circle(d: 1090 mm) - circle(d: 1084 mm) + circle(d: 876 mm) - circle(d: 870 mm) }
+  walls = extrude(wall_plan, 69 mm)
+  sketch leg_plan on xy(8 mm) { legs = spin(rect(40 mm, 40 mm, center: [492 mm, 0], corner: 3 mm), count: 4) }
+  legs = extrude(leg_plan, 193 mm)
+  sketch foot_plan on xy { feet = spin(rect(60 mm, 110 mm, center: [492 mm, 0], corner: 8 mm), count: 4) }
+  feet = extrude(foot_plan, 9 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

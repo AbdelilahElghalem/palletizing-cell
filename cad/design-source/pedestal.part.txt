@@ -1,0 +1,37 @@
+partdown 3
+part "Pedestal" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#cdd2d6"
+  made by saw then weld then machine then coat
+  or made by laser then bend then weld then coat
+
+  param base_w = 900 mm in 800..1100 mm "Base plate width"
+  param base_t = 25 mm in 20..40 mm "Base plate thickness"
+  param drum_d = 480 mm in 460..520 mm "Drum diameter"
+  param drum_t = 20 mm in 12..30 mm "Drum wall"
+
+  // Spreads the overturning load over eight floor anchors
+  sketch base_plan on xy { outline = rect(base_w, base_w, corner: 60 mm) }
+  base_plate = extrude(base_plan, base_t)
+  // Carries the column load; the bore lets the counterweight dip inside
+  sketch drum_plan on xy { ring_shape = circle(d: drum_d) - circle(d: drum_d - 2 * drum_t) }
+  drum = extrude(drum_plan, 345 mm)
+  // Seat for the slewing ring, with an ear for the slewing drive
+  sketch flange_plan on xy(335 mm) { outline = circle(d: 620 mm) + slot(from: [0, 0], to: [0, 354 mm], width: 200 mm) - circle(d: 400 mm) }
+  seat_flange = extrude(flange_plan, 25 mm)
+  // Stiffen the drum against the arm's bending moment
+  sketch rib_low_plan on xy(20 mm) { spokes = spin(turn(rect(190 mm, 15 mm, center: [325 mm, 0]), 22.5 deg), count: 8) }
+  rib_feet = extrude(rib_low_plan, 60 mm)
+  sketch rib_mid_plan on xy(78 mm) { spokes = spin(turn(rect(125 mm, 15 mm, center: [292 mm, 0]), 22.5 deg), count: 8) }
+  rib_tops = extrude(rib_mid_plan, 262 mm)
+  // Hard stop for the column's turn
+  sketch stop_plan on xy(20 mm) { stop_post = turn(rect(45 mm, 50 mm, center: [350 mm, 0], corner: 4 mm), 225 deg) }
+  turn_stop = extrude(stop_plan, 430 mm)
+  // Drive opening and the clear floor under it
+  drive_bore = hole(seat_flange.top, at: [0, 354 mm], d: 112 mm, depth: 25 mm)
+  anchors = hole(base_plate.top, at: [[390 mm, 390 mm], [-390 mm, 390 mm], [-390 mm, -390 mm], [390 mm, -390 mm], [390 mm, 0], [-390 mm, 0], [0, -390 mm], [170 mm, 410 mm]], d: 28 mm)
+
+  frame ring_seat = place(origin: [0, 0, 360 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive_seat = place(origin: [0, 354 mm, 335 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame anchor_seats = axis(anchors, at: base_plate.top)
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Magazine sensor" {
+  material "304 stainless" (density: 7900 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Diffuse photoelectric sensor M18, 24 V, range set to 100 mm, with bracket"
+
+  // Bracket screwed to the outside of the pallet guide, above the window
+  sketch base_plan on xy { base = rect(30 mm, 30 mm, center: [36 mm, 0], corner: 3 mm) }
+  base = extrude(base_plan, 4 mm)
+  sketch leg_plan on xy(3 mm) { leg = rect(4 mm, 30 mm, center: [23 mm, 0]) }
+  leg = extrude(leg_plan, 41 mm)
+  sketch holder_plan on xy(40 mm) { holder = rect(41 mm, 30 mm, center: [4.5 mm, 0], corner: 2 mm) }
+  holder = extrude(holder_plan, 4 mm)
+  // why: the sensor stands back from the guide, so a crooked pallet cannot hit it
+  sketch body_plan on xy(18 mm) { body = circle(d: 18 mm) }
+  body = extrude(body_plan, 57 mm)
+  color body "#3a7bbf"
+  sketch lens_plan on xy(16 mm) { lens = circle(d: 14 mm) }
+  lens = extrude(lens_plan, 3 mm)
+  color lens "#d9402f"
+  sketch nut_plan on xy(35 mm) { nuts = ngon(6, across: 24 mm) }
+  nut_front = extrude(nut_plan, 5 mm)
+  nut_back = repeat(nut_front, count: 2, by: [0, 0, 9 mm])
+  sketch plug_plan on xy(74 mm) { plug = circle(d: 14 mm) }
+  plug = extrude(plug_plan, 17 mm)
+  color plug "#24272a"
+  // z points away from the guide, x points up
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

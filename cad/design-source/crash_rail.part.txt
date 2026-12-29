@@ -1,0 +1,17 @@
+partdown 3
+part "Forklift crash rail" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#f2b233"
+  made by saw then weld then machine then coat
+  or made by laser then bend then weld then coat
+
+  param length = 700 mm in 400..1500 mm "Length"
+  // Meant to take a truck's knock before the guard or conveyor does
+  sketch foot_plan on xy { feet = repeat(rect(220 mm, 220 mm, corner: 15 mm), at: [[-length / 2 + 110 mm, 0], [length / 2 - 110 mm, 0]]) }
+  feet = extrude(foot_plan, 20 mm)
+  sketch post_plan on xy(18 mm) { posts = repeat(circle(d: 114 mm) - circle(d: 98 mm), at: [[-length / 2 + 110 mm, 0], [length / 2 - 110 mm, 0]]) }
+  posts = extrude(post_plan, 430 mm)
+  sketch rail_plan on yz(-length / 2) { rails = repeat(rect(80 mm, 120 mm, corner: 12 mm) - rect(64 mm, 104 mm, corner: 6 mm), at: [[0, 180 mm], [0, 390 mm]]) }
+  rails = extrude(rail_plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

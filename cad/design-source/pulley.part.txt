@@ -1,0 +1,19 @@
+partdown 3
+part "Belt pulley" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#b4bac0"
+  made by machine
+  or made by cast then machine, material "ductile iron" (density: 7100 kg/m3)
+
+  param shaft_half = 139 mm in 120..200 mm "Half length of the shaft"
+  sketch rim_plan on yz(-61 mm) { area = circle(d: 186 mm) - spin(rect(9 mm, 11 mm, center: [0, 93 mm]), count: 30) - repeat(circle(d: 38 mm), at: [[58 mm, 0 mm], [-58 mm, 0 mm], [0 mm, 58 mm], [0 mm, -58 mm]]) }
+  rim = extrude(rim_plan, 122 mm)
+  sketch flanges_plan on yz(-61 mm) { area = circle(d: 200 mm) - repeat(circle(d: 38 mm), at: [[58 mm, 0 mm], [-58 mm, 0 mm], [0 mm, 58 mm], [0 mm, -58 mm]]) }
+  flanges = extrude(flanges_plan, 4 mm)
+  flange_b = repeat(flanges, count: 2, by: [118 mm, 0, 0])
+  sketch hub_ring_plan on yz(-66 mm) { area = circle(d: 84 mm) }
+  hub_ring = extrude(hub_ring_plan, 132 mm)
+  sketch shaft_plan on yz(-shaft_half) { shaft = circle(d: 40 mm) }
+  shaft = extrude(shaft_plan, 2 * shaft_half)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

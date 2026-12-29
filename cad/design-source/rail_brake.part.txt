@@ -1,0 +1,23 @@
+partdown 3
+part "Rail safety clamp" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#c8372d"
+  bought
+  designation "Spring-applied, air-released safety clamp for size 35 rail"
+
+  // Second, independent brake: grips the rail itself if air or power is lost
+  sketch body_plan on xy(-60 mm) { area = rect(74 mm, 48 mm, center: [0 mm, -31 mm], corner: 4 mm) - rect(36 mm, 34 mm, center: [0 mm, -13 mm]) }
+  body = extrude(body_plan, 120 mm)
+  sketch spring_housings_plan on yz(-42 mm) { area = repeat(circle(d: 32 mm), at: [[-31 mm, -34 mm], [-31 mm, 34 mm]]) }
+  spring_housings = extrude(spring_housings_plan, 6 mm)
+  color spring_housings "#3a3f45"
+  spring_housings_b = repeat(spring_housings, count: 2, by: [78 mm, 0, 0])
+  color spring_housings_b "#3a3f45"
+  sketch cover_screws_plan on xy(59 mm) { area = repeat(circle(d: 7 mm), at: [[-29 mm, -46 mm], [29 mm, -46 mm], [-29 mm, -20 mm], [29 mm, -20 mm]]) }
+  cover_screws = extrude(cover_screws_plan, 3 mm)
+  color cover_screws "#b4bac0"
+  sketch air_fitting_plan on xy(59 mm) { area = circle(d: 11 mm, center: [0 mm, -44 mm]) }
+  air_fitting = extrude(air_fitting_plan, 13 mm)
+  color air_fitting "#b4bac0"
+  frame rail_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

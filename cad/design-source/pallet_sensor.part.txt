@@ -1,0 +1,22 @@
+partdown 3
+part "Pallet sensor" {
+  material "304 stainless" (density: 7900 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Diffuse photoelectric sensor, 24 V, range set to 100 mm, with bracket"
+
+  // Bracket screwed on top of the conveyor's side frame
+  sketch base_plan on xy { base = rect(28 mm, 50 mm, corner: 3 mm) }
+  base = extrude(base_plan, 4 mm)
+  // why: the whole sensor stays below the pallet deck, so the gripper and the boxes pass above it
+  sketch arm_plan on xy(3 mm) { arm = rect(6 mm, 30 mm, center: [-10 mm, 0]) }
+  arm = extrude(arm_plan, 88 mm)
+  // Sensor head looks at a corner block of the pallet
+  sketch head_plan on xy(48 mm) { head = rect(32 mm, 20 mm, center: [8 mm, 0], corner: 3 mm) }
+  head = extrude(head_plan, 42 mm)
+  color head "#3a7bbf"
+  sketch lens_plan on yz(23 mm) { lens = circle(d: 14 mm, center: [0, 70 mm]) }
+  lens = extrude(lens_plan, 3 mm)
+  color lens "#d9402f"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

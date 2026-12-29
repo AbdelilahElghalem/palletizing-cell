@@ -1,0 +1,29 @@
+partdown 3
+part "Electrical cabinet" {
+  material "Steel and aluminium assembly" (density: 450 kg/m3)
+  color "#cdd2d6"
+  bought
+  designation "Floor cabinet 1200 x 500 x 2000, IP55, with fan filter"
+
+  // rough: contents follow the electrical design
+  sketch plinth_plan on xy { plinth = rect(1180 mm, 470 mm) }
+  plinth = extrude(plinth_plan, 100 mm)
+  sketch body_plan on xy(100 mm) { body = rect(1200 mm, 500 mm, corner: 6 mm) }
+  body = extrude(body_plan, 1900 mm)
+  sketch door_plan on body.front { doors = repeat(rect(588 mm, 1860 mm, center: [0, 1050 mm], corner: 6 mm), at: [[-298 mm, 0], [298 mm, 0]]) }
+  doors = extrude(door_plan, 18 mm)
+  sketch handle_plan on xz(267 mm) { grips = repeat(rect(28 mm, 160 mm, center: [0, 1050 mm], corner: 8 mm), at: [[-40 mm, 0], [555 mm, 0]]) }
+  handles = extrude(handle_plan, 22 mm)
+  sketch vent_plan on xz(267 mm) { grilles = repeat(rect(180 mm, 180 mm, corner: 8 mm), at: [[-298 mm, 320 mm], [298 mm, 320 mm]]) }
+  vents = extrude(vent_plan, 8 mm)
+  sketch switch_plan on xz(267 mm) { knob = circle(d: 70 mm, center: [298 mm, 1450 mm]) }
+  main_switch = extrude(switch_plan, 34 mm)
+  sketch screen_plan on xz(267 mm) { bezel = rect(340 mm, 240 mm, center: [-298 mm, 1450 mm], corner: 12 mm) }
+  screen = extrude(screen_plan, 16 mm)
+  color handles "#2b2d30"
+  color vents "#6b7278"
+  color main_switch "#c8372d"
+  color screen "#24303a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lamp_seat = place(origin: [480 mm, 0, 2000 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

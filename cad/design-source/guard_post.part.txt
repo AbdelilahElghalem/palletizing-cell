@@ -1,0 +1,15 @@
+partdown 3
+part "Guard post" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#f2b233"
+  bought
+  designation "Machine guard post 60 x 60 x 2200, foot plate, two anchors"
+
+  sketch foot_plan on xy { sheet = rect(150 mm, 110 mm, corner: 10 mm) - circle(d: 13 mm, center: [58 mm, 0]) - circle(d: 13 mm, center: [-58 mm, 0]) }
+  plate = extrude(foot_plan, 8 mm)
+  sketch post_plan on xy(7 mm) { tube_shape = rect(60 mm, 60 mm, corner: 4 mm) - rect(54 mm, 54 mm, corner: 2 mm) }
+  tube_post = extrude(post_plan, 2190 mm)
+  sketch cap_plan on xy(2196 mm) { lid = rect(60 mm, 60 mm, corner: 4 mm) }
+  cap = extrude(cap_plan, 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

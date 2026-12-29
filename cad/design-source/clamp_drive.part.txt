@@ -1,0 +1,39 @@
+partdown 3
+part "Pallet clamp cylinder" {
+  material "6082-T6 aluminium" (density: 2700 kg/m3)
+  color "#3a3f45"
+  bought
+  designation "Rack cylinder, 32 mm bore, 55 mm stroke, 120 deg, spring closes, air opens, with two position switches"
+
+  // why: the spring closes the clamp and air only opens it
+  // Housing round the clamp shaft, with the rack and pinion inside
+  sketch body_plan on xz(-50 mm) { area = rect(84 mm, 46 mm, center: [-16 mm, 0 mm], corner: 6 mm) - circle(d: 26 mm) }
+  body = extrude(body_plan, 100 mm)
+  sketch body_screws_plan on xz(-54 mm) { area = repeat(ngon(6, across: 8 mm), at: [[-52 mm, -17 mm], [-52 mm, 17 mm], [20 mm, -17 mm]]) }
+  body_screws = extrude(body_screws_plan, 108 mm)
+  color body_screws "#b4bac0"
+  // Cylinder barrel with the spring
+  sketch barrel_plan on xy(22 mm) { area = rect(42 mm, 42 mm, center: [-33 mm, 0 mm], corner: 6 mm) - circle(d: 32 mm, center: [-33 mm, 0 mm]) }
+  barrel = extrude(barrel_plan, 106 mm)
+  color barrel "#c4c9cd"
+  sketch low_cap_plan on xy(21 mm) { area = rect(44 mm, 44 mm, center: [-33 mm, 0 mm], corner: 5 mm) - circle(d: 20 mm, center: [-33 mm, 0 mm]) }
+  low_cap = extrude(low_cap_plan, 12 mm)
+  color low_cap "#3a3f45"
+  sketch cap_plan on xy(127 mm) { area = rect(44 mm, 44 mm, center: [-33 mm, 0 mm], corner: 5 mm) }
+  cap = extrude(cap_plan, 14 mm)
+  color cap "#3a3f45"
+  sketch cap_screws_plan on xy(140 mm) { area = repeat(circle(d: 6 mm), at: [[-49 mm, -16 mm], [-17 mm, -16 mm], [-17 mm, 16 mm], [-49 mm, 16 mm]]) }
+  cap_screws = extrude(cap_screws_plan, 3 mm)
+  color cap_screws "#b4bac0"
+  sketch air_port_plan on xz(-31 mm) { area = circle(d: 12 mm, center: [-33 mm, 134 mm]) }
+  air_port = extrude(air_port_plan, 10 mm)
+  color air_port "#b4bac0"
+  // Bolts to the tie bar of the gripper
+  sketch ear_plan on xz(-50 mm) { area = rect(12 mm, 48 mm, center: [13 mm, 39.8 mm]) }
+  ear = extrude(ear_plan, 100 mm)
+  // Position switches: clamp open, clamp closed
+  sketch switches_plan on yz(-59 mm) { area = repeat(rect(8 mm, 26 mm, center: [0 mm, 0 mm]), at: [[0 mm, 58 mm], [0 mm, 100 mm]]) }
+  switches = extrude(switches_plan, 5.5 mm)
+  color switches "#d97757"
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

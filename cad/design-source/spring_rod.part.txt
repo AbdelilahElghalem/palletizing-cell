@@ -1,0 +1,18 @@
+partdown 3
+part "Side clamp spring rod" {
+  material "304 stainless" (density: 7900 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Pull rod dia 14 with spring disc"
+
+  // The spring pushes the disc, and so pulls both plates closed
+  sketch rod_plan on yz(-262 mm) { area = circle(d: 14 mm, center: [-62 mm, -149.5 mm]) }
+  rod = extrude(rod_plan, 397 mm)
+  sketch disc_plan on yz(-267 mm) { area = circle(d: 54 mm, center: [-62 mm, -149.5 mm]) }
+  disc = extrude(disc_plan, 9 mm)
+  color disc "#3a3f45"
+  sketch rod_nuts_plan on yz(134.2 mm) { area = move(ngon(6, across: 19 mm), by: [-62 mm, -149.5 mm]) }
+  rod_nuts = extrude(rod_nuts_plan, 9.8 mm)
+  color rod_nuts "#b4bac0"
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

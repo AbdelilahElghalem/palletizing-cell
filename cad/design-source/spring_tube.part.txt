@@ -1,0 +1,25 @@
+partdown 3
+part "Side clamp spring" {
+  material "Steel and aluminium assembly" (density: 6500 kg/m3)
+  color "#50575e"
+  bought
+  designation "Compression spring 820 N closed, about 1250 N open, wire 6 mm, coil 47 mm, 32 turns, in a closed guide tube"
+
+  // why: the strong spring stays inside its tube, so that it is meant to stay contained if it breaks
+  // The spring itself is not drawn, since the disc on its rod moves through its space
+  sketch near_cap_plan on yz(-92 mm) { area = circle(d: 66 mm, center: [62 mm, -149.5 mm]) - circle(d: 15 mm, center: [62 mm, -149.5 mm]) }
+  near_cap = extrude(near_cap_plan, 14 mm)
+  color near_cap "#3a3f45"
+  sketch tube_plan on yz(-79 mm) { area = circle(d: 61 mm, center: [62 mm, -149.5 mm]) - circle(d: 56 mm, center: [62 mm, -149.5 mm]) }
+  tube = extrude(tube_plan, 350 mm)
+  sketch far_cap_plan on yz(270 mm) { area = circle(d: 62 mm, center: [62 mm, -149.5 mm]) }
+  far_cap = extrude(far_cap_plan, 6 mm)
+  color far_cap "#3a3f45"
+  sketch saddles_plan on xy(-187 mm) { area = repeat(rect(22 mm, 74 mm, center: [0 mm, 62 mm], corner: 4 mm), at: [[-55 mm, 0 mm], [55 mm, 0 mm]]) - repeat(circle(d: 7 mm), at: [[-55 mm, 31 mm], [55 mm, 31 mm], [-55 mm, 93 mm], [55 mm, 93 mm]]) }
+  saddles = extrude(saddles_plan, 15 mm)
+  color saddles "#b4bac0"
+  sketch label_plan on xy(-119.9 mm) { area = rect(90 mm, 16 mm, center: [140 mm, 62 mm], corner: 2 mm) }
+  label = extrude(label_plan, 1.2 mm)
+  color label "#f2b233"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

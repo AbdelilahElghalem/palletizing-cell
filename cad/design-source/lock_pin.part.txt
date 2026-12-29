@@ -1,0 +1,20 @@
+partdown 3
+part "Maintenance lock pin" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#c8372d"
+  bought
+  designation "Lock pin dia 32 with position switch and padlock eye"
+
+  // Shown pulled out. Pushed in, it is meant to hold the raised carriage during service
+  sketch flange_plan on xy { flange = circle(d: 78 mm) }
+  flange = extrude(flange_plan, 10 mm)
+  sketch body_plan on flange.top { body = circle(d: 54 mm) }
+  body = extrude(body_plan, 55 mm)
+  sketch pin_plan on xy(2 mm) { pin = circle(d: 32 mm) }
+  pin = extrude(pin_plan, 40 mm, down: true)
+  sketch knob_plan on xy(60 mm) { knob = circle(d: 24 mm) }
+  stem = extrude(knob_plan, 35 mm)
+  sketch grip_plan on xy(90 mm) { grip = circle(d: 48 mm) }
+  grip = extrude(grip_plan, 18 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

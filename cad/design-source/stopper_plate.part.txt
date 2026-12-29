@@ -1,0 +1,26 @@
+partdown 3
+part "Box stopper plate" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#f2b233"
+  made by laser then weld then coat
+  or made by machine
+
+  param rise = 140 mm in 60..150 mm "Height above the rollers when up"
+  // Passes up through the gap between two rollers and holds the next box
+  sketch blade_plan on xy(655 mm) { blade = rect(200 mm, 10 mm, center: [0, 3 mm]) }
+  blade = extrude(blade_plan, 95 mm + rise)
+  sketch foot_plan on xy(652 mm) { shoe = rect(200 mm, 30 mm, corner: 3 mm) }
+  shoe = extrude(foot_plan, 14 mm)
+  // Piston rod and two guide rods, so the plate cannot turn
+  sketch rod_plan on xy(470 mm) { rod = circle(d: 16 mm) }
+  piston_rod = extrude(rod_plan, 183 mm)
+  color piston_rod "#b4bac0"
+  sketch guide_plan on xy(450 mm) { guides = repeat(circle(d: 12 mm), at: [[-60 mm, 0], [60 mm, 0]]) }
+  guide_rods = extrude(guide_plan, 203 mm)
+  color guide_rods "#b4bac0"
+  // Rubber face towards the waiting box
+  sketch pad_plan on xy(754 mm) { pad = rect(180 mm, 3.2 mm, center: [0, -3.4 mm]) }
+  pad = extrude(pad_plan, rise - 6 mm)
+  color pad "#2b2d30"
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

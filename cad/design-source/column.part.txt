@@ -1,0 +1,69 @@
+partdown 3
+part "Column" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#cdd2d6"
+  made by saw then weld then machine then coat
+  or made by laser then bend then weld then coat
+
+  param width = 300 mm in 280..340 mm "Column width"
+  param wall = 10 mm in 8..16 mm "Column wall"
+  param tall = 2125 mm in 2000..2300 mm "Column height"
+  let half = width / 2
+
+  // Bolts to the turning race
+  sketch foot_plan on xy { disc = circle(d: 590 mm) - circle(d: 380 mm) }
+  foot = extrude(foot_plan, 25 mm)
+  // One slim box: stiff in twist, and it hides the counterweight
+  sketch box_plan on xy { tube_shape = rect(width, width, corner: 12 mm) - rect(width - 2 * wall, width - 2 * wall, corner: 3 mm) }
+  box = extrude(box_plan, tall)
+  sketch foot_web_plan on xy(10 mm) { web = circle(d: 390 mm) - rect(width - 4 mm, width - 4 mm) }
+  foot_web = extrude(foot_web_plan, 15 mm)
+  // Machined seats for the lift rails
+  sketch pad_plan on xy(30 mm) { pads = repeat(rect(44 mm, 12 mm, center: [0, -half - 4 mm]), at: [[-110 mm, 0], [110 mm, 0]]) }
+  rail_pads = extrude(pad_plan, tall - 50 mm)
+  // Foot gussets on the three faces that the carriage does not pass
+  sketch side_gusset_plan on xz { tri = polygon([[half - 2 mm, 20 mm], [280 mm, 20 mm], [280 mm, 40 mm], [half + 15 mm, 290 mm], [half - 2 mm, 290 mm]]) + polygon([[2 mm - half, 20 mm], [-280 mm, 20 mm], [-280 mm, 40 mm], [-half - 15 mm, 290 mm], [2 mm - half, 290 mm]]) }
+  side_gussets = extrude(side_gusset_plan, 15 mm, both: true)
+  sketch back_gusset_plan on yz { tri = polygon([[half - 2 mm, 20 mm], [280 mm, 20 mm], [280 mm, 40 mm], [half + 15 mm, 290 mm], [half - 2 mm, 290 mm]]) }
+  back_gusset = extrude(back_gusset_plan, 15 mm, both: true)
+  // Bores for the maintenance lock pin, one every 250
+  sketch lock_plan on yz(-half - 10 mm) { strip = rect(60 mm, 1400 mm, center: [-110 mm, 880 mm], corner: 6 mm) }
+  lock_strip = extrude(lock_plan, 12 mm)
+  lock_bores = hole(lock_strip.left, at: row(from: [110 mm, 255 mm], to: [110 mm, 1505 mm], count: 6), d: 32 mm, depth: 21 mm)
+  // Covered cable riser
+  sketch riser_plan on yz(half - 2 mm) { cover = rect(110 mm, 1500 mm, center: [40 mm, 1150 mm], corner: 8 mm) }
+  cable_riser = extrude(riser_plan, 52 mm)
+  // Belts run round the lower pulley through this window
+  sketch window_plan on box.front { window = rect(150 mm, 240 mm, center: [0, 200 mm], corner: 10 mm) }
+  belt_window = cut(window_plan, depth: 20 mm)
+  // Bolted service covers for the counterweight and the lower pulley
+  sketch hatch_plan on box.back { plates = repeat(rect(200 mm, 300 mm, corner: 12 mm), at: [[0, 500 mm], [0, 1820 mm]]) }
+  hatches = extrude(hatch_plan, 4 mm)
+  // Carries the belt head
+  sketch cap_plan on xy(tall) { lid = rect(width + 20 mm, width + 20 mm, corner: 12 mm) - rect(150 mm, 70 mm) }
+  cap = extrude(cap_plan, 20 mm)
+  sketch cap_seat_plan on xy(tall - 14 mm) { lip = rect(width - 4 mm, width - 4 mm) - rect(width - 40 mm, width - 40 mm) }
+  cap_seat = extrude(cap_seat_plan, 16 mm)
+  // Meets the stop post on the pedestal before the cables can over-twist
+  sketch lug_plan on xy { lug = turn(rect(80 mm, 40 mm, center: [310 mm, 0], corner: 4 mm), 45 deg) }
+  turn_lug = extrude(lug_plan, 25 mm)
+
+  // Tows the cable chain round in its trough, so no slip ring is needed
+  sketch tow_plan on xy(24 mm) { arm = turn(rect(214 mm, 60 mm, center: [365 mm, 0], corner: 4 mm), 20 deg) }
+  tow_arm = extrude(tow_plan, 12 mm)
+  sketch tow_tab_plan on xy(35 mm) { tab = turn(rect(20 mm, 60 mm, center: [462 mm, 0], corner: 2 mm), 20 deg) }
+  tow_tab = extrude(tow_tab_plan, 215 mm, down: true)
+
+  frame foot_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift = place(origin: [0, 0, 535 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame weight = place(origin: [0, 0, 1740 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_left = place(origin: [-110 mm, -half - 10 mm, 40 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_right = place(origin: [110 mm, -half - 10 mm, 40 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lower_pulley = place(origin: [0, -95 mm, 200 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper_pulley = place(origin: [0, -95 mm, 2250 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame belt_left = place(origin: [-32 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame belt_right = place(origin: [32 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop_left = place(origin: [-110 mm, -232 mm, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop_right = place(origin: [110 mm, -232 mm, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame vacuum_seat = place(origin: [0, half, 1300 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

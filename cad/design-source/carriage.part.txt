@@ -1,0 +1,29 @@
+partdown 3
+part "Lift carriage" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#cdd2d6"
+  made by saw then weld then machine then coat
+  or made by laser then bend then weld then coat
+
+  param plate_t = 25 mm in 20..35 mm "Plate thickness"
+  sketch plate_plan on xz(215 mm) { plate = rect(400 mm, 650 mm, center: [0, -125 mm], corner: 20 mm) }
+  plate = extrude(plate_plan, plate_t)
+  // Clamps to both lift belts, each with its own clamp plate
+  sketch clamp_plan on xz(192.4 mm) { clamps = repeat(rect(46 mm, 120 mm), at: [[-32 mm, 0], [32 mm, 0]]) }
+  belt_clamps = extrude(clamp_plan, 24 mm)
+  // Holds the maintenance lock pin beside the column
+  sketch lock_plan on yz(-205 mm) { ear = rect(180 mm, 110 mm, center: [-150 mm, -280 mm], corner: 12 mm) }
+  lock_ear = extrude(lock_plan, 16 mm)
+  lock_bore = hole(lock_ear.left, at: [110 mm, -280 mm], d: 32.5 mm)
+  // Screws for the four rail carriages and the arm
+  block_screws = hole(plate.front, at: [[-135 mm, -365 mm], [-85 mm, -365 mm], [-135 mm, -415 mm], [-85 mm, -415 mm], [135 mm, -365 mm], [85 mm, -365 mm], [135 mm, -415 mm], [85 mm, -415 mm]], d: 11 mm, counterbore_d: 18 mm, counterbore_depth: 11 mm)
+  frame mast = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_a = place(origin: [-110 mm, -160 mm, -390 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_b = place(origin: [110 mm, -160 mm, -390 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_c = place(origin: [-110 mm, -160 mm, 140 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_d = place(origin: [110 mm, -160 mm, 140 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame brake_a = place(origin: [-110 mm, -160 mm, -125 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame brake_b = place(origin: [110 mm, -160 mm, -125 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_seat = place(origin: [-205 mm, -110 mm, -280 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

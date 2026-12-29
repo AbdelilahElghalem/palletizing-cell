@@ -1,0 +1,68 @@
+partdown 3
+part "Gripper frame" {
+  material "6082-T6 aluminium" (density: 2700 kg/m3)
+  color "#d9dde0"
+  made by saw then machine then weld
+  or made by machine
+
+  param half_l = 300 mm in 290..310 mm "Half length of the cross tubes"
+  param cup_h = 315 mm in 310..320 mm "Wrist to suction cups"
+  // Quick-release tool plate on the wrist
+  sketch hub_plan on xy(-3 mm) { disc = circle(d: 96 mm) - circle(d: 44 mm) }
+  hub = extrude(hub_plan, 32 mm)
+  sketch changer_plan on xy(-25 mm) { disc = circle(d: 150 mm) - circle(d: 44 mm) }
+  tool_plate = extrude(changer_plan, 25 mm)
+  sketch plate_plan on xy(-35 mm) { plate = rect(190 mm, 474 mm, corner: 16 mm) - repeat(rect(130 mm, 90 mm, corner: 14 mm), at: [[0, -130 mm], [0, 130 mm]]) }
+  spreader = extrude(plate_plan, 11 mm)
+  // Two cross tubes carry the pallet clamps, clear of the boxes
+  sketch tube_section on yz(-half_l) { tubes = repeat(rect(50 mm, 50 mm, center: [0, -59 mm], corner: 4 mm) - rect(42 mm, 42 mm, center: [0, -59 mm]), at: [[-212 mm, 0], [212 mm, 0]]) }
+  cross_tubes = extrude(tube_section, 2 * half_l)
+  // Side plates hold the pallet clamps' shafts on both sides of each arm
+  let cheek = formula(s, is: polygon([[s * 236 mm, -37 mm], [s * 298 mm, -37 mm], [s * 368 mm, -196 mm], [s * 368 mm, -243 mm], [s * 322 mm, -243 mm], [s * 236 mm, -100 mm]], corner: 5 mm) - circle(d: 26 mm, center: [s * 345 mm, -220 mm]))
+  sketch cheek_1_side on xz(232 mm) { plates = cheek(1) + cheek(-1) }
+  shaft_plates_1 = extrude(cheek_1_side, 8 mm, both: true)
+  sketch cheek_2_side on xz(192 mm) { plates = cheek(1) + cheek(-1) }
+  shaft_plates_2 = extrude(cheek_2_side, 8 mm, both: true)
+  sketch cheek_3_side on xz(-192 mm) { plates = cheek(1) + cheek(-1) }
+  shaft_plates_3 = extrude(cheek_3_side, 8 mm, both: true)
+  sketch cheek_4_side on xz(-232 mm) { plates = cheek(1) + cheek(-1) }
+  shaft_plates_4 = extrude(cheek_4_side, 8 mm, both: true)
+  // Tie bars join the side plates and carry the clamp cylinders
+  sketch tie_side on xz { bars = repeat(rect(28 mm, 30 mm, corner: 3 mm) - rect(22 mm, 24 mm), at: [[-350 mm, -141 mm], [350 mm, -141 mm]]) }
+  tie_bars = extrude(tie_side, 392 mm, both: true)
+  sketch tie_ear_side on xz(192 mm) { ears = repeat(rect(40 mm, 44 mm, corner: 4 mm), at: [[-344 mm, -147 mm], [344 mm, -147 mm]]) }
+  tie_ears = extrude(tie_ear_side, 8 mm, both: true)
+  back_tie_ears = mirror(tie_ears, across: xz)
+  // Two webs hang the box-gripping plate under the tool plate
+  sketch web_side on xz(153 mm) { web = rect(170 mm, 162 mm, center: [0, -112 mm], corner: 6 mm) - rect(120 mm, 96 mm, center: [0, -112 mm], corner: 12 mm) }
+  front_web = extrude(web_side, 6 mm, both: true)
+  back_web = mirror(front_web, across: xz)
+  // Carries the side-plate rails, the rack and pinion, the cylinder and the suction bars
+  sketch base_plan on xy(-195 mm) { plate = rect(200 mm, 316 mm, corner: 6 mm) + repeat(rect(594 mm, 32 mm, corner: 4 mm), at: [[0, -130 mm], [0, 130 mm]]) - rect(60 mm, 50 mm, center: [-55 mm, -72 mm], corner: 8 mm) - rect(60 mm, 50 mm, center: [55 mm, -72 mm], corner: 8 mm) }
+  base = extrude(base_plan, 8 mm)
+  pinion_bore = hole(base.bottom, at: [0, 0], d: 12.2 mm)
+  // Posts and hollow suction bars, one bar for each circuit
+  let post_spots = [[-65 mm, -100 mm], [-65 mm, 100 mm], [65 mm, -100 mm], [65 mm, 100 mm]]
+  sketch post_plan on xy(-244 mm) { posts = repeat(circle(d: 14 mm), at: post_spots) }
+  posts = extrude(post_plan, 52 mm)
+  sketch bar_plan on xy(50 mm - cup_h) { bars = repeat(rect(40 mm, 290 mm, corner: 6 mm), at: [[-65 mm, 0], [65 mm, 0]]) + rect(160 mm, 26 mm, center: [0, -130 mm]) }
+  suction_bars = extrude(bar_plan, 24 mm)
+  sketch duct_side on xz { ducts = repeat(circle(d: 14 mm), at: [[-65 mm, 62 mm - cup_h], [65 mm, 62 mm - cup_h]]) }
+  ducts = cut(duct_side, depth: 262 mm, both: true)
+  // Sees whether a box or a pallet is under the cups
+  sensor_hole = hole(suction_bars.top, at: [0, -130 mm], d: 18.4 mm)
+
+  frame wrist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_right = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame clamp_left = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  frame mechanism = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_1 = place(origin: [-65 mm, -100 mm, 50 mm - cup_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_2 = place(origin: [-65 mm, 0 mm, 50 mm - cup_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_3 = place(origin: [-65 mm, 100 mm, 50 mm - cup_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_4 = place(origin: [65 mm, -100 mm, 50 mm - cup_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_5 = place(origin: [65 mm, 0 mm, 50 mm - cup_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_6 = place(origin: [65 mm, 100 mm, 50 mm - cup_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame pallet_clamp_right = place(origin: [345 mm, 0, -220 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame pallet_clamp_left = place(origin: [-345 mm, 0, -220 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame hold_box = place(origin: [0, 0, -cup_h], z: [0, 0, 1], x: [1, 0, 0])
+}

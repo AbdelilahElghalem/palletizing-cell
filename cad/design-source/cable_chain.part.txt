@@ -1,0 +1,14 @@
+partdown 3
+part "Cable chain" {
+  material "Nylon PA6" (density: 1140 kg/m3)
+  color "#2b2d30"
+  bought
+  designation "Rotary cable chain, inner size 25 x 30, for +/-170 degrees, with power, signal and one air hose"
+
+  // rough: only its outer, resting lane is drawn. The chain rolls over into the inner lane as the column turns
+  sketch lane_plan on xy(204 mm) { band = (circle(d: 1052 mm) - circle(d: 1036 mm)) & polygon([[0, 0], [900 mm, -330 mm], [900 mm, 900 mm], [-900 mm, 900 mm], [-900 mm, 330 mm]]) }
+  band = extrude(lane_plan, 36 mm)
+  sketch link_plan on xy(203.5 mm) { links = turn(spin(rect(34 mm, 25 mm, center: [522 mm, 0], corner: 3 mm), count: 48, step: 3.7 deg), -18 deg) }
+  links = extrude(link_plan, 40 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

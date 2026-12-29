@@ -1,0 +1,12 @@
+partdown 3
+part "Rack, module 2" {
+  material "C45 steel" (density: 7850 kg/m3)
+  color "#9aa1a8"
+  made by mill
+  or made by "wire EDM"
+
+  // One rack on each side plate: the pinion between them makes both plates move the same distance
+  sketch rack_plan on xy(-214 mm) { bar = rect(245.2 mm, 9.6 mm, center: [2.6 mm, 31.2 mm]) + repeat(polygon([[-2.42 mm, 26.5 mm], [-0.76 mm, 22 mm], [0.76 mm, 22 mm], [2.42 mm, 26.5 mm]]), at: row(from: [-116.2389 mm, 0], to: [116.2389 mm, 0], count: 38)) }
+  rack = extrude(rack_plan, 13 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

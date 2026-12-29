@@ -1,0 +1,13 @@
+partdown 3
+part "Slewing ring, inner race" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9aa1a8"
+  bought
+  designation "Four-point slewing ring, external gear m6 z100, inner race"
+
+  // Fixed race, bolted to the pedestal
+  sketch race_plan on xy { race = circle(d: 500 mm) - circle(d: 400 mm) }
+  race = extrude(race_plan, 66 mm)
+  bolts = hole(race.top, at: ring(center: [0, 0], d: 445 mm, count: 20), d: 17 mm, counterbore_d: 26 mm, counterbore_depth: 17 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

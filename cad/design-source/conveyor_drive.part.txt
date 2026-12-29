@@ -1,0 +1,49 @@
+partdown 3
+part "Pallet conveyor drive" {
+  material "Steel and aluminium assembly" (density: 3600 kg/m3)
+  color "#8f979e"
+  bought
+  designation "Gearmotor IE4, 0.55 kW, right-angle helical-bevel, with frequency inverter"
+
+  // Right-angle gear housing with a hollow output shaft
+  sketch housing_plan on yz(-46 mm) { area = rect(120 mm, 112 mm, center: [0 mm, 64 mm], corner: 16 mm) }
+  housing = extrude(housing_plan, 92 mm)
+  color housing "#8f979e"
+  sketch side_covers_plan on yz(-54 mm) { area = circle(d: 96 mm, center: [0 mm, 64 mm]) }
+  side_covers = extrude(side_covers_plan, 108 mm)
+  color side_covers "#8f979e"
+  sketch output_hub_plan on yz(-65 mm) { area = circle(d: 52 mm, center: [0 mm, 64 mm]) - circle(d: 30 mm, center: [0 mm, 64 mm]) }
+  output_hub = extrude(output_hub_plan, 130 mm)
+  color output_hub "#b4bac0"
+  sketch cover_bolts_plan on yz(-59 mm) { area = repeat(ngon(6, across: 10 mm), at: ring(center: [0, 64 mm], d: 78 mm, count: 6)) }
+  cover_bolts = extrude(cover_bolts_plan, 118 mm)
+  color cover_bolts "#b4bac0"
+  sketch base_plan on xy(0 mm) { area = rect(126 mm, 170 mm, center: [0 mm, 0 mm], corner: 8 mm) - repeat(circle(d: 13 mm), at: [[-48 mm, -72 mm], [48 mm, -72 mm], [48 mm, 72 mm], [-48 mm, 72 mm]]) }
+  base = extrude(base_plan, 10 mm)
+  color base "#8f979e"
+  // Asynchronous motor with cooling fins, fan cover and inverter box
+  sketch motor_flange_plan on xz(58 mm) { area = circle(d: 116 mm, center: [0 mm, 65 mm]) }
+  motor_flange = extrude(motor_flange_plan, 14 mm)
+  color motor_flange "#8f979e"
+  sketch motor_core_plan on xz(71 mm) { area = circle(d: 98 mm, center: [0 mm, 65 mm]) }
+  motor_core = extrude(motor_core_plan, 175 mm)
+  color motor_core "#3a3f45"
+  sketch fin_plan on xz(80 mm) { area = circle(d: 114 mm, center: [0 mm, 65 mm]) }
+  fin = extrude(fin_plan, 4 mm)
+  color fin "#3a3f45"
+  fins = repeat(fin, count: 16, by: [0 mm, -10 mm, 0 mm])
+  color fins "#3a3f45"
+  sketch fan_cover_plan on xz(245 mm) { area = circle(d: 116 mm, center: [0 mm, 65 mm]) }
+  fan_cover = extrude(fan_cover_plan, 45 mm)
+  color fan_cover "#24272a"
+  sketch inverter_plan on xy(108 mm) { area = rect(92 mm, 130 mm, center: [0 mm, -165 mm], corner: 8 mm) }
+  inverter = extrude(inverter_plan, 38 mm)
+  color inverter "#3a3f45"
+  sketch inverter_lid_plan on xy(145 mm) { area = rect(84 mm, 122 mm, center: [0 mm, -165 mm], corner: 6 mm) }
+  inverter_lid = extrude(inverter_lid_plan, 6 mm)
+  color inverter_lid "#50575e"
+  sketch glands_plan on xz(229 mm) { area = repeat(circle(d: 18 mm), at: [[-22 mm, 126 mm], [22 mm, 126 mm]]) }
+  glands = extrude(glands_plan, 19 mm)
+  color glands "#24272a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

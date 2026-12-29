@@ -1,0 +1,16 @@
+partdown 3
+part "Stacked boxes" {
+  material "Corrugated board" (density: 150 kg/m3)
+  color "#c79a63"
+  bought
+  designation "Oil boxes 330 x 250 x 285, six in a layer"
+
+  // why: 20 mm is left between the rows, so that a side plate can open and lift out
+  param layers: count = 3 in 1..3 "Layers"
+  mass layers * 72 kg
+  let spots = [[-167 mm, -270 mm], [167 mm, -270 mm], [-167 mm, 0], [167 mm, 0], [-167 mm, 270 mm], [167 mm, 270 mm]]
+  sketch layer_plan on xy { boxes = repeat(rect(330 mm, 250 mm, corner: 3 mm), at: spots) }
+  first_layer = extrude(layer_plan, 284 mm)
+  all_layers = repeat(first_layer, count: layers, by: [0, 0, 285 mm])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

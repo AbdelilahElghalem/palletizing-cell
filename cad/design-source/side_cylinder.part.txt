@@ -1,0 +1,30 @@
+partdown 3
+part "Side clamp cylinder" {
+  material "Steel and aluminium assembly" (density: 3600 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Air cylinder ISO 15552, 63 mm bore, 110 mm stroke, with two position switches: air opens the side plates"
+
+  // End caps, profile barrel and tie screws
+  sketch rear_cap_plan on yz(-131 mm) { area = rect(75 mm, 75 mm, center: [-62 mm, -149.5 mm], corner: 8 mm) }
+  rear_cap = extrude(rear_cap_plan, 13 mm)
+  color rear_cap "#3a3f45"
+  sketch barrel_plan on yz(-119 mm) { area = rect(72 mm, 72 mm, center: [-62 mm, -149.5 mm], corner: 10 mm) - circle(d: 63 mm, center: [-62 mm, -149.5 mm]) }
+  barrel = extrude(barrel_plan, 207 mm)
+  sketch front_cap_plan on yz(87 mm) { area = rect(75 mm, 75 mm, center: [-62 mm, -149.5 mm], corner: 8 mm) - circle(d: 21 mm, center: [-62 mm, -149.5 mm]) }
+  front_cap = extrude(front_cap_plan, 13 mm)
+  color front_cap "#3a3f45"
+  sketch tie_screws_plan on yz(-134 mm) { area = repeat(circle(d: 9 mm), at: [[-90 mm, -177.5 mm], [-34 mm, -177.5 mm], [-34 mm, -121.5 mm], [-90 mm, -121.5 mm]]) }
+  tie_screws = extrude(tie_screws_plan, 4 mm)
+  color tie_screws "#b4bac0"
+  sketch rod_guide_plan on yz(99 mm) { area = circle(d: 40 mm, center: [-62 mm, -149.5 mm]) - circle(d: 21 mm, center: [-62 mm, -149.5 mm]) }
+  rod_guide = extrude(rod_guide_plan, 7 mm)
+  color rod_guide "#3a3f45"
+  sketch switches_plan on xz(97.5 mm) { area = repeat(rect(26 mm, 8 mm, center: [0 mm, 0 mm], corner: 2 mm), at: [[-80 mm, -137.5 mm], [55 mm, -137.5 mm]]) }
+  switches = extrude(switches_plan, 6.5 mm)
+  color switches "#d97757"
+  sketch air_ports_plan on xy(-112.5 mm) { area = repeat(circle(d: 14 mm), at: [[-124.5 mm, -48 mm], [93 mm, -48 mm]]) }
+  air_ports = extrude(air_ports_plan, 10 mm)
+  color air_ports "#b4bac0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

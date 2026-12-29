@@ -1,0 +1,11 @@
+partdown 3
+part "Guide rail, size 15" {
+  material "Bearing steel" (density: 7850 kg/m3)
+  color "#b4bac0"
+  bought
+  designation "Profile rail size 15, length 590"
+
+  sketch section on yz(-295 mm) { profile = polygon([[-7.5 mm, -195 mm], [7.5 mm, -195 mm], [7.5 mm, -201 mm], [5 mm, -203 mm], [7.5 mm, -205 mm], [7.5 mm, -210 mm], [-7.5 mm, -210 mm], [-7.5 mm, -205 mm], [-5 mm, -203 mm], [-7.5 mm, -201 mm]]) }
+  bar = extrude(section, 590 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

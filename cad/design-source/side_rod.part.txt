@@ -1,0 +1,20 @@
+partdown 3
+part "Side clamp piston rod" {
+  material "304 stainless" (density: 7900 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Piston and rod dia 20, come with the side clamp cylinder"
+
+  // Pushes the right plate open; the racks carry the movement to the left plate
+  sketch piston_plan on yz(-112 mm) { area = circle(d: 62 mm, center: [-62 mm, -149.5 mm]) }
+  piston = extrude(piston_plan, 18 mm)
+  color piston "#3a3f45"
+  sketch rod_plan on yz(-95 mm) { area = circle(d: 20 mm, center: [-62 mm, -149.5 mm]) }
+  rod = extrude(rod_plan, 223 mm)
+  sketch rod_end_plan on yz(127 mm) { area = circle(d: 14 mm, center: [-62 mm, -149.5 mm]) }
+  rod_end = extrude(rod_end_plan, 8 mm)
+  sketch rod_nuts_plan on yz(134.2 mm) { area = move(ngon(6, across: 24 mm), by: [-62 mm, -149.5 mm]) }
+  rod_nuts = extrude(rod_nuts_plan, 11.8 mm)
+  color rod_nuts "#b4bac0"
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

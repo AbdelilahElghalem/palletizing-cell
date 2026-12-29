@@ -1,0 +1,54 @@
+partdown 3
+part "Air supply unit" {
+  material "Steel and aluminium assembly" (density: 1200 kg/m3)
+  color "#c4c9cd"
+  bought
+  designation "Compressed air unit: lockable shut-off valve, filter regulator, soft-start and dump valve, 10 L reservoir with drain"
+
+  // Turns with the column, fed by the hose in the rotary cable chain
+  sketch plate_plan on xz(-8 mm) { area = rect(220 mm, 560 mm, center: [0 mm, 0 mm], corner: 10 mm) }
+  plate = extrude(plate_plan, 8 mm)
+  color plate "#b4bac0"
+  sketch tank_plan on xy(-250 mm) { area = circle(d: 160 mm, center: [0 mm, 86 mm]) }
+  tank = extrude(tank_plan, 305 mm)
+  color tank "#4a7fb5"
+  tank_ends = fillet(edges(tank.top, tank.sides), 30 mm)
+  tank_low = fillet(edges(tank.bottom, tank.sides), 30 mm)
+  sketch straps_plan on xy(-190 mm) { area = circle(d: 166 mm, center: [0 mm, 86 mm]) - circle(d: 150 mm, center: [0 mm, 86 mm]) }
+  straps = extrude(straps_plan, 16 mm)
+  color straps "#b4bac0"
+  strap_top = repeat(straps, count: 2, by: [0, 0, 164 mm])
+  color strap_top "#b4bac0"
+  sketch strap_feet_plan on xy(-190 mm) { area = rect(60 mm, 20 mm, center: [0 mm, 10.5 mm]) }
+  strap_feet = extrude(strap_feet_plan, 16 mm)
+  color strap_feet "#b4bac0"
+  strap_feet_top = repeat(strap_feet, count: 2, by: [0, 0, 164 mm])
+  sketch drain_plan on xy(-270 mm) { area = circle(d: 16 mm, center: [0 mm, 86 mm]) }
+  drain = extrude(drain_plan, 20 mm)
+  color drain "#b4bac0"
+  sketch service_blocks_plan on xy(100 mm) { area = repeat(rect(50 mm, 56 mm, center: [0 mm, 0 mm], corner: 6 mm), at: [[-56 mm, 46 mm], [0 mm, 46 mm], [56 mm, 46 mm]]) }
+  service_blocks = extrude(service_blocks_plan, 60 mm)
+  color service_blocks "#3a3f45"
+  sketch block_rail_plan on xy(112 mm) { area = rect(166 mm, 22 mm, center: [0 mm, 16 mm]) }
+  block_rail = extrude(block_rail_plan, 36 mm)
+  color block_rail "#b4bac0"
+  sketch regulator_knob_plan on xy(159 mm) { area = circle(d: 38 mm, center: [-56 mm, 46 mm]) }
+  regulator_knob = extrude(regulator_knob_plan, 27 mm)
+  color regulator_knob "#24272a"
+  sketch shutoff_knob_plan on xy(159 mm) { area = circle(d: 34 mm, center: [56 mm, 46 mm]) }
+  shutoff_knob = extrude(shutoff_knob_plan, 17 mm)
+  color shutoff_knob "#c8372d"
+  sketch solenoid_plan on xy(159 mm) { area = rect(28 mm, 40 mm, center: [0 mm, 46 mm], corner: 3 mm) }
+  solenoid = extrude(solenoid_plan, 25 mm)
+  color solenoid "#24272a"
+  sketch bowls_plan on xy(66 mm) { area = repeat(circle(d: 40 mm), at: [[-56 mm, 46 mm], [0 mm, 46 mm]]) }
+  bowls = extrude(bowls_plan, 35 mm)
+  color bowls "#cfe2ec"
+  sketch gauge_plan on xz(-86 mm) { area = circle(d: 38 mm, center: [-56 mm, 132 mm]) }
+  gauge = extrude(gauge_plan, 13 mm)
+  color gauge "#e8e4da"
+  sketch inlet_plan on yz(80 mm) { area = circle(d: 18 mm, center: [46 mm, 130 mm]) }
+  inlet = extrude(inlet_plan, 16 mm)
+  color inlet "#b4bac0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

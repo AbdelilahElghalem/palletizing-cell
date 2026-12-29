@@ -1,0 +1,12 @@
+partdown 3
+part "Slewing ring, geared race" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9aa1a8"
+  bought
+  designation "Four-point slewing ring, external gear m6 z100, outer race"
+
+  // Turning race; the column bolts to its top
+  sketch gear_plan on xy(5 mm) { race = gear(100, module: 6 mm, backlash: 0.3 mm) - circle(d: 504 mm) }
+  race = extrude(gear_plan, 65 mm)
+  frame top_face = place(origin: [0, 0, 70 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

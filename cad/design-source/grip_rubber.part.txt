@@ -1,0 +1,12 @@
+partdown 3
+part "Side plate rubber" {
+  material "NBR rubber" (density: 1250 kg/m3)
+  color "#2b2d30"
+  bought
+  designation "NBR rubber sheet, 3 mm, glued on"
+
+  // Grips the box with less force than bare metal
+  sketch pads_plan on yz(125.2 mm) { area = repeat(rect(60 mm, 122 mm, center: [0 mm, 0 mm], corner: 8 mm), at: [[-116 mm, -379 mm], [116 mm, -379 mm]]) }
+  pads = extrude(pads_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

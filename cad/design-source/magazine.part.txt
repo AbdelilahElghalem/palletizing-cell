@@ -1,0 +1,38 @@
+partdown 3
+part "Empty-pallet magazine" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#cdd2d6"
+  made by saw then weld then machine then coat
+  or made by laser then bend then weld then coat
+
+  param tall = 1420 mm in 1300..2100 mm "Guide height"
+  // why: the gripper cannot reach a pallet top below 340
+  param base_h = 210 mm in 205..300 mm "Pallet support height"
+  // Base frame, bolted down; pallets stand on it
+  sketch beam_plan on xy { beams = repeat(rect(80 mm, 1240 mm), at: [[-350 mm, 0], [0, 0], [350 mm, 0]]) }
+  beams = extrude(beam_plan, base_h)
+  sketch cross_plan on xy { ties = repeat(rect(900 mm, 80 mm), at: [[0, -560 mm], [0, 560 mm]]) }
+  cross_ties = extrude(cross_plan, 80 mm)
+  // Four corner angles of thick plate guide a stack set down slightly crooked
+  let angle_shape = formula(sx, sy, is: rect(12 mm, 140 mm, center: [sx * 416 mm, sy * 552 mm]) + rect(140 mm, 12 mm, center: [sx * 352 mm, sy * 616 mm]))
+  sketch front_plan on xy { angles = angle_shape(-1, -1) }
+  front_guide = extrude(front_plan, tall)
+  // why: kept low, because the outer arm swings in over this corner
+  sketch low_plan on xy { angles = angle_shape(1, -1) }
+  low_front_guide = extrude(low_plan, 600 mm)
+  sketch back_plan on xy { angles = rect(12 mm, 140 mm, center: [-416 mm, 552 mm]) + rect(12 mm, 140 mm, center: [416 mm, 552 mm]) }
+  back_guides = extrude(back_plan, tall)
+  sketch pad_plan on xy { pads = repeat(rect(130 mm, 150 mm, corner: 10 mm), at: [[-440 mm, -560 mm], [440 mm, -560 mm], [-440 mm, 560 mm], [440 mm, 560 mm]]) }
+  floor_pads = extrude(pad_plan, 15 mm)
+  sketch brace_plan on xz(-535 mm) { tris = polygon([[420 mm, 10 mm], [500 mm, 10 mm], [420 mm, 420 mm]]) + polygon([[-420 mm, 10 mm], [-500 mm, 10 mm], [-420 mm, 420 mm]]) }
+  back_braces = extrude(brace_plan, 12 mm)
+  sketch brace2_plan on xz(545 mm) { tris = polygon([[420 mm, 10 mm], [500 mm, 10 mm], [420 mm, 420 mm]]) + polygon([[-420 mm, 10 mm], [-500 mm, 10 mm], [-420 mm, 420 mm]]) }
+  front_braces = extrude(brace2_plan, 12 mm)
+  // Two windows for the sensors: one at the last pallet, one at the third pallet from the bottom
+  sketch window_plan on yz(-416 mm) { windows = circle(d: 30 mm, center: [-510 mm, base_h + 61 mm]) + circle(d: 30 mm, center: [-510 mm, base_h + 349 mm]) }
+  sensor_windows = cut(window_plan, depth: 20 mm, both: true)
+  frame last_pallet_sensor = place(origin: [-422 mm, -510 mm, base_h + 61 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame refill_sensor = place(origin: [-422 mm, -510 mm, base_h + 349 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stack = place(origin: [0, 0, base_h], z: [0, 0, 1], x: [1, 0, 0])
+}

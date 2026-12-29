@@ -1,0 +1,28 @@
+partdown 3
+part "Pallet conveyor frame" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#cdd2d6"
+  made by laser then bend then weld then coat
+  or made by saw then weld then coat
+
+  param length = 1400 mm in 1200..1600 mm "Module length"
+  param gauge = 1000 mm in 950..1100 mm "Width over the side frames"
+  let web = gauge / 2 - 30 mm
+  // Two channels carry the rollers and take pallet truck knocks
+  sketch channel_plan on xz { right = rect(50 mm, 135 mm, center: [web + 25 mm, 127.5 mm]) - rect(44 mm, 119 mm, center: [web + 30 mm, 127.5 mm])
+    left = rect(50 mm, 135 mm, center: [-web - 25 mm, 127.5 mm]) - rect(44 mm, 119 mm, center: [-web - 30 mm, 127.5 mm]) }
+  channels = extrude(channel_plan, length, both: true)
+  // Cross ties under the rollers
+  sketch tie_plan on xy(62 mm) { ties = repeat(rect(2 * web + 6 mm, 50 mm), at: [[0, -length / 2 + 200 mm], [0, 0], [0, length / 2 - 200 mm]]) }
+  ties = extrude(tie_plan, 40 mm)
+  // Floor plates and legs
+  sketch foot_plan on xy { feet = repeat(rect(120 mm, 120 mm, corner: 10 mm) - circle(d: 18 mm, center: [0, 42 mm]) - circle(d: 18 mm, center: [0, -42 mm]), at: [[web + 10 mm, -length / 2 + 200 mm], [web + 10 mm, length / 2 - 200 mm], [-web - 10 mm, -length / 2 + 200 mm], [-web - 10 mm, length / 2 - 200 mm]]) }
+  feet = extrude(foot_plan, 10 mm)
+  sketch leg_plan on xy(9 mm) { legs = repeat(rect(60 mm, 50 mm), at: [[web + 10 mm, -length / 2 + 200 mm], [web + 10 mm, length / 2 - 200 mm], [-web - 10 mm, -length / 2 + 200 mm], [-web - 10 mm, length / 2 - 200 mm]]) }
+  legs = extrude(leg_plan, 60 mm)
+  // Closed chain guard along the outside
+  sketch guard_plan on xz { guard = rect(32 mm, 126 mm, center: [web + 65 mm, 127.5 mm], corner: 6 mm) }
+  chain_guard = extrude(guard_plan, length - 40 mm, both: true)
+  color chain_guard "#f2b233"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

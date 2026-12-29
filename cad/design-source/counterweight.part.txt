@@ -1,0 +1,16 @@
+partdown 3
+part "Counterweight" {
+  material "S355 structural steel" (density: 7850 kg/m3)
+  color "#9aa1a8"
+  made by saw then weld then machine then coat
+  or made by cast, material "grey cast iron" (density: 7200 kg/m3)
+
+  param length = 650 mm in 500..1000 mm "Length"
+  // Balances about half of the lifted mass; the brakes must hold the rest
+  sketch block_plan on xy(-length / 2) { block = rect(230 mm, 128 mm, center: [0, 73 mm], corner: 8 mm) }
+  block = extrude(block_plan, length)
+  // Clamps to both belts
+  sketch clamp_plan on xz(-10 mm) { clamp = rect(110 mm, 90 mm, center: [0, length / 2 - 60 mm]) }
+  clamp = extrude(clamp_plan, 7.4 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

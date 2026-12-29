@@ -1,0 +1,27 @@
+partdown 3
+part "Side clamp plate" {
+  material "6082-T6 aluminium" (density: 2700 kg/m3)
+  color "#d9dde0"
+  made by laser then machine then weld
+  or made by machine
+
+  param drop = 129 mm in 90..135 mm "Reach below the box top"
+  param plate_t = 6 mm in 5..10 mm "Plate thickness"
+  // why: stops 15 mm above the rollers when a pallet is set down
+  // why: two fingers, so that the opened plates also pass between the deck boards and cross boards of an empty pallet
+  sketch plate_plan on yz(128.2 mm) { plate = rect(300 mm, 76 mm, center: [0, -263 mm], corner: 6 mm) + repeat(rect(68 mm, drop + 25 mm, center: [0, -302.5 mm - drop / 2], corner: 10 mm), at: [[-116 mm, 0], [116 mm, 0]]) + repeat(rect(45 mm, 60 mm, center: [0, -242 mm], corner: 4 mm), at: [[-127.5 mm, 0], [127.5 mm, 0]]) + rect(46 mm, 164 mm, center: [-62 mm, -203 mm], corner: 5 mm) - circle(d: 14.5 mm, center: [-62 mm, -149.5 mm]) }
+  // why: the plate sits 3 mm further out, to leave room for its rubber
+  plate = extrude(plate_plan, plate_t)
+  // Ball-rail carriages on the two guide rails
+  sketch slider_plan on yz(130 mm) { sliders = repeat(rect(36 mm, 29 mm, center: [0, -212.5 mm], corner: 3 mm) - rect(16 mm, 24 mm, center: [0, -199.5 mm]), at: [[-130 mm, 0], [130 mm, 0]]) }
+  sliders = extrude(slider_plan, 45 mm)
+  // Stiffens the plate against the grip force
+  sketch rib_plan on yz(130 mm) { rib_shape = rect(296 mm, 8 mm, center: [0, -262 mm]) }
+  stiffener = extrude(rib_plan, 26 mm)
+  sketch rib_2_plan on yz(130 mm) { ribs = repeat(rect(6 mm, 60 mm, center: [0, -250 mm]), at: [[-116 mm, 0], [116 mm, 0]]) }
+  uprights = extrude(rib_2_plan, 26 mm)
+  // Holds the bracket for the cylinder or spring rod upright
+  sketch bracket_rib_plan on yz(133 mm) { bracket_ribs = repeat(rect(5 mm, 128 mm, center: [0, -210 mm]), at: [[-82.5 mm, 0], [-41.5 mm, 0]]) }
+  bracket_ribs = extrude(bracket_rib_plan, 16 mm)
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

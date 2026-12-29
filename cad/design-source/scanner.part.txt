@@ -1,0 +1,17 @@
+partdown 3
+part "Safety laser scanner" {
+  material "Steel and aluminium assembly" (density: 5200 kg/m3)
+  color "#f2b233"
+  bought
+  designation "Safety laser scanner, PL d, 275 deg field"
+
+  // Meant to stop a restart while someone is still inside the guard
+  sketch body_plan on xy { body = rect(90 mm, 90 mm, corner: 12 mm) }
+  body = extrude(body_plan, 70 mm)
+  sketch lens_plan on body.top { lens = circle(d: 78 mm) }
+  lens = extrude(lens_plan, 36 mm)
+  sketch cap_plan on lens.top { cap = rect(86 mm, 86 mm, corner: 20 mm) }
+  cap = extrude(cap_plan, 26 mm)
+  color lens.sides "#2b2d30"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
