@@ -35,8 +35,6 @@ Drag to look around, click a sensor to fly to it, click a program line to jump t
 | Weight on the lift | 177 kg, balanced by a 150 kg counterweight |
 | Motors | 1.5 kW column, 2.2 kW lift, 1.1 kW elbow, 0.4 kW wrist |
 
-![The five assemblies of the robot](images/assemblies.jpg)
-
 | Gripper | Job |
 |---|---|
 | Six suction cups, 60 mm, in two circuits | hold the box from above |
@@ -52,8 +50,6 @@ Drag to look around, click a sensor to fly to it, click a program line to jump t
 | Two on the pallet magazine | empty pallets left, and time to refill |
 | Vacuum and position switches | is the box really held, and are the clamps open or closed? |
 
-![Pneumatic circuit while the robot carries a box](images/pneumatics.jpg)
-
 ## Strength and motion results
 
 | Finite element test | Bending at the gripper | Safety factor (target 2) |
@@ -64,18 +60,6 @@ Drag to look around, click a sensor to fly to it, click a program line to jump t
 | Together | 0.74 mm (target 1 mm) | |
 
 All with the arm at the top, stretched out, and a wet pallet of 30 kg.
-
-**Column**, lying on its side
-
-![Stress in the column](images/strength-column.jpg)
-
-**Inner arm**
-
-![Stress in the inner arm](images/strength-inner-arm.jpg)
-
-**Outer arm**
-
-![Stress in the outer arm](images/strength-outer-arm.jpg)
 
 | Robot model in Simscape | Result |
 |---|---|
@@ -121,7 +105,7 @@ In MATLAB, `check_robot_ik` tests the formulas, and `check_robot_model` compares
 | `src/data/geometry.json` | packed 3D parts and the motion schedule |
 | `cad/` | the complete cell as a STEP file, for SolidWorks, Fusion and other CAD programs, and its design source |
 | `matlab/` | robot model in Simscape, forward and inverse kinematics |
-| `images/` | pictures of the cell and the results |
+| `images/` | pictures of the cell |
 | `specs/` | calculations of speeds, motors, gripper and kinematics |
 | `tests/` | the checks above and the strength results |
 | `tools/build.mjs` | makes `index.html` |
@@ -138,6 +122,6 @@ Edit `src/`, run `npm run build`, and commit `index.html` together with the sour
 
 The Simscape model needs MATLAB with Simulink and Simscape Multibody. Open `matlab/palletizing_robot.slx` and press Run, or type `run_boxes`.
 
-Built with the help of an AI assistant (Claude). Product names belong to their owners, and the models of bought parts are simplified. The strength pictures were made with Ansys Student.
+Built with the help of an AI assistant (Claude). Product names belong to their owners, and the models of bought parts are simplified. The strength results were made with Ansys Student.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
